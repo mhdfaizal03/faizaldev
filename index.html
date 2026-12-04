@@ -2,365 +2,3995 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Muhammed Faizal - Portfolio</title>
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Muhammed Faizal M — Flutter Developer</title>
+    <meta name="description"
+        content="Muhammed Faizal M — Flutter Developer building scalable cross-platform mobile apps with Dart, Firebase, REST APIs, and Clean Architecture.">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%235b3bd1' d='M20 0c1.2 11.5 8.5 18.8 20 20-11.5 1.2-18.8 8.5-20 20-1.2-11.5-8.5-18.8-20-20C11.5 18.8 18.8 11.5 20 0z'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --ink: #0d0b1a;
+            --muted: #4a4568;
+            --lilac: #e7e3fb;
+            --num: #cfc6f6;
+            --num-dark: rgba(214, 203, 255, .55);
+            --violet: #5b3bd1;
+            --pad: clamp(18px, 3.2vw, 46px);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: auto;
+            overflow-x: clip;
+        }
+
+        body {
+            font-family: "Poppins", system-ui, sans-serif;
+            color: var(--ink);
+            background: var(--lilac);
+            overflow-x: clip;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        main {
+            overflow-x: clip;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--violet);
+            outline-offset: 3px;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        /* NAV */
+        .nav {
+            position: fixed;
+            z-index: 30;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            align-items: center;
+            padding: 18px var(--pad) 0;
+            pointer-events: none;
+        }
+
+        .nav>* {
+            pointer-events: auto;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            margin-right: clamp(24px, 4.5vw, 66px);
+            flex-shrink: 0;
+        }
+
+        .logo svg {
+            width: 38px;
+            height: 38px;
+            transition: transform .6s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        .logo:hover svg {
+            transform: rotate(90deg);
+        }
+
+        .nav__links {
+            display: flex;
+            gap: clamp(14px, 2.6vw, 38px);
+            font-size: 15px;
+            font-weight: 400;
+        }
+
+        .nav__links a {
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .nav__links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -3px;
+            height: 1.5px;
+            background: currentColor;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .35s ease;
+        }
+
+        .nav__links a:hover::after {
+            transform: scaleX(1);
+        }
+
+        .nav__cta {
+            margin-left: auto;
+            font-weight: 600;
+            font-size: 16px;
+            padding-right: clamp(0px, 3vw, 56px);
+            white-space: nowrap;
+        }
+
+        .nav,
+        .badge {
+            transition: color .5s ease;
+        }
+
+        body.on-dark .nav,
+        body.on-dark .badge {
+            color: #fff;
+        }
+
+        /* BADGE */
+        .badge {
+            position: fixed;
+            z-index: 30;
+            right: var(--pad);
+            bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: #2b2550;
+            pointer-events: none;
+        }
+
+        .badge b {
+            font-weight: 700;
+            color: var(--violet);
+        }
+
+        body.on-dark .badge b {
+            color: #d9ccff;
+        }
+
+        .badge svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* BEE CANVAS */
+        #bee {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 1.2s ease;
+        }
+
+        #bee.ready {
+            opacity: 1;
+        }
+
+        /* When resume popup is open on roomy desktop, elevate the bee canvas above the backdrop and perch it beside the card */
+        @media (min-width: 1024px) and (min-height: 561px) {
+            body.modal-open #bee {
+                z-index: 65;
+            }
+        }
+
+        /* Keep the 3D bee visible in the upper sky when the 3D project shelf or detail sheet is open */
+        body.shelf-open #bee {
+            z-index: 86;
+        }
+
+        /* SECTIONS */
+        section {
+            position: relative;
+            min-height: 100vh;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .flower {
+            position: absolute;
+            pointer-events: none;
+            user-select: none;
+            will-change: transform;
+        }
+
+        /* HERO */
+        .hero {
+            background: #e4e0fa url("https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261016_130303_301c35dd-e2d1-4b40-a396-2b53f884d787.png") center/cover no-repeat;
+            overflow: visible;
+            z-index: 3;
+        }
+
+        .hero h1 {
+            position: absolute;
+            left: var(--pad);
+            right: var(--pad);
+            top: clamp(86px, 14.5vh, 170px);
+            text-align: center;
+            font-weight: 800;
+            font-size: clamp(36px, 6vw, 106px);
+            line-height: 1.04;
+            letter-spacing: -.035em;
+            color: var(--ink);
+            text-shadow: 0 0 40px rgba(255, 255, 255, .35);
+            will-change: transform;
+            z-index: 2;
+        }
+
+        .hero h1 .line {
+            display: block;
+            overflow: hidden;
+            padding-bottom: .06em;
+        }
+
+        .hero h1 .line span {
+            display: inline-block;
+            transform: translateY(110%);
+        }
+
+        .loaded .hero h1 .line span {
+            animation: rise 1.1s cubic-bezier(.2, .8, .15, 1) forwards;
+        }
+
+        .hero h1 .line:nth-child(2) span {
+            animation-delay: .12s;
+        }
+
+        @keyframes rise {
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .hero__side {
+            position: absolute;
+            right: clamp(24px, 6.5vw, 120px);
+            bottom: clamp(56px, 14vh, 160px);
+            width: min(310px, 80vw);
+            z-index: 2;
+            opacity: 0;
+        }
+
+        .loaded .hero__side {
+            animation: fade 1s .7s ease forwards;
+        }
+
+        .hero__side p {
+            font-size: clamp(15px, 1.35vw, 19px);
+            line-height: 1.38;
+            color: var(--muted);
+            font-weight: 400;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .join {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 32px;
+            font-weight: 600;
+            font-size: clamp(15px, 1.3vw, 18px);
+        }
+
+        .join i {
+            width: 25px;
+            height: 32px;
+            border: 1.8px solid currentColor;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            transition: transform .35s ease, background .35s;
+        }
+
+        .join i svg {
+            width: 9px;
+            height: 9px;
+        }
+
+        .join:hover i {
+            transform: translateX(4px);
+        }
+
+        .hero .flower--cosmos {
+            width: clamp(420px, 64vw, 1100px);
+            left: -14vw;
+            bottom: -24vw;
+            transform-origin: 60% 40%;
+            filter: drop-shadow(0 30px 40px rgba(80, 50, 160, .18));
+            z-index: 1;
+        }
+
+        /* SHARED TYPE */
+        .num {
+            font-weight: 600;
+            line-height: .8;
+            letter-spacing: -.06em;
+            font-size: clamp(96px, 14vw, 240px);
+            color: var(--num);
+        }
+
+        .title {
+            font-weight: 700;
+            font-size: clamp(28px, 3.3vw, 54px);
+            line-height: 1.12;
+            letter-spacing: -.02em;
+        }
+
+        .copy {
+            margin-top: 20px;
+            font-size: clamp(13.5px, 1.05vw, 16px);
+            line-height: 1.6;
+            color: var(--muted);
+            max-width: 440px;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s ease, transform 1.1s cubic-bezier(.2, .8, .15, 1);
+        }
+
+        .in .reveal {
+            opacity: 1;
+            transform: none;
+        }
+
+        .in .reveal.d1 {
+            transition-delay: .1s;
+        }
+
+        .in .reveal.d2 {
+            transition-delay: .22s;
+        }
+
+        .in .reveal.d3 {
+            transition-delay: .34s;
+        }
+
+        /* SECTION 01 */
+        .s1 {
+            background: linear-gradient(180deg, #e4e0fa 0%, #ece9fc 100%);
+            z-index: 2;
+        }
+
+        .s1 .flower--hang {
+            width: clamp(360px, 46vw, 820px);
+            left: -9vw;
+            top: -14vw;
+            transform-origin: 50% 0%;
+        }
+
+        .s1 .num {
+            position: absolute;
+            left: 6vw;
+            top: 48vh;
+            z-index: 2;
+        }
+
+        .s1 .text {
+            position: absolute;
+            left: 50vw;
+            top: clamp(120px, 28vh, 300px);
+            width: min(520px, 44vw);
+            z-index: 2;
+        }
+
+        /* SECTION 02 (dark) */
+        .s2 {
+            background: #3a1f8c url("https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261017_132814_c3d2b090-c27d-49d1-8107-66d0cfa216c2.png") center/cover no-repeat;
+            color: #fff;
+            z-index: 3;
+        }
+
+        .s2::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(25, 10, 70, .48) 0%, rgba(25, 10, 70, 0) 60%);
+        }
+
+        .s2 .num {
+            color: var(--num-dark);
+            position: relative;
+        }
+
+        .s2 .text {
+            position: absolute;
+            left: 6vw;
+            top: 20vh;
+            width: min(500px, 46vw);
+            z-index: 3;
+        }
+
+        .s2 .title {
+            margin-top: 20px;
+        }
+
+        .s2 .copy {
+            color: rgba(240, 234, 255, .86);
+        }
+
+        .s2 .flower--iris {
+            width: clamp(360px, 46vw, 820px);
+            right: -8vw;
+            bottom: -20vw;
+            transform-origin: 30% 30%;
+            filter: drop-shadow(0 40px 60px rgba(20, 0, 60, .45));
+            z-index: 2;
+        }
+
+        /* SECTION 03 */
+        .s3 {
+            background: linear-gradient(180deg, #ece9fc 0%, #e7e3fb 100%);
+            z-index: 1;
+        }
+
+        .s3 .flower--passion {
+            width: clamp(340px, 42vw, 760px);
+            left: -10vw;
+            top: 6vh;
+            transform-origin: 40% 50%;
+        }
+
+        .s3 .text {
+            position: absolute;
+            left: 52vw;
+            top: 22vh;
+            width: min(520px, 42vw);
+            z-index: 2;
+        }
+
+        .s3 .title {
+            margin-top: 20px;
+        }
+
+        /* FOOTER */
+        .foot {
+            background: #e7e3fb;
+            height: 100vh;
+            z-index: 1;
+        }
+
+        .foot .cta {
+            position: absolute;
+            left: 50%;
+            top: 18vh;
+            transform: translateX(-50%);
+            text-align: center;
+            width: min(680px, 90vw);
+        }
+
+        .foot .cta .title {
+            font-size: clamp(28px, 3.6vw, 58px);
+        }
+
+        .foot .brand {
+            position: absolute;
+            left: var(--pad);
+            bottom: 72px;
+        }
+
+        .foot .brand strong {
+            display: block;
+            font-size: clamp(26px, 2.8vw, 44px);
+            font-weight: 700;
+            letter-spacing: -.02em;
+        }
+
+        .foot .brand span {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .foot .cols {
+            position: absolute;
+            right: calc(var(--pad) + 120px);
+            bottom: 72px;
+            display: flex;
+            gap: 56px;
+            font-size: 14.5px;
+            font-weight: 500;
+        }
+
+        .foot .cols a {
+            display: block;
+            line-height: 1.95;
+        }
+
+        .foot .cols a:hover {
+            color: var(--violet);
+        }
+
+        /* LOADER */
+        .loader {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: var(--lilac);
+            display: grid;
+            place-items: center;
+            transition: opacity .8s ease, visibility .8s;
+        }
+
+        .loader.done {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader svg {
+            width: 46px;
+            height: 46px;
+            animation: spin 1.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* RESUME MODAL (sharp editorial style matching site tokens) */
+        .resume-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(12px, 3vw, 36px);
+            background: rgba(13, 11, 26, 0.56);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity .32s ease, visibility .32s ease;
+        }
+
+        .resume-modal.open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .resume-modal__card {
+            width: min(820px, calc(100vw - 240px));
+            max-height: 86vh;
+            background: var(--lilac);
+            color: var(--ink);
+            border-radius: 2px;
+            border: 1px solid rgba(13, 11, 26, 0.12);
+            box-shadow: 0 30px 90px rgba(13, 11, 26, 0.34);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transform: translateY(18px);
+            transition: transform .35s cubic-bezier(.2, .8, .2, 1);
+            position: relative;
+            z-index: 61;
+        }
+
+        .resume-modal.open .resume-modal__card {
+            transform: translateY(0);
+        }
+
+        .resume-modal__head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 22px clamp(18px, 3vw, 34px) 16px;
+            border-bottom: 1px solid rgba(13, 11, 26, 0.1);
+        }
+
+        .resume-modal__head h2 {
+            font-size: clamp(18px, 2.1vw, 26px);
+            font-weight: 800;
+            letter-spacing: -.02em;
+            line-height: 1.2;
+        }
+
+        .resume-modal__meta {
+            margin-top: 6px;
+            font-size: 13px;
+            color: var(--muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 16px;
+        }
+
+        .resume-modal__meta a:hover {
+            color: var(--violet);
+        }
+
+        .resume-modal__close {
+            width: 36px;
+            height: 36px;
+            border-radius: 2px;
+            border: 1px solid rgba(13, 11, 26, 0.2);
+            background: transparent;
+            color: var(--ink);
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background .25s ease, color .25s ease, border-color .25s ease;
+        }
+
+        .resume-modal__close:hover {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: #fff;
+        }
+
+        .resume-modal__tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            padding: 14px clamp(18px, 3vw, 34px) 0;
+            border-bottom: 1px solid rgba(13, 11, 26, 0.08);
+        }
+
+        .resume-tab {
+            position: relative;
+            padding: 0 0 12px;
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color .25s ease;
+        }
+
+        .resume-tab::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1px;
+            height: 1.5px;
+            background: var(--violet);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .3s ease;
+        }
+
+        .resume-tab.active,
+        .resume-tab:hover {
+            color: var(--ink);
+        }
+
+        .resume-tab.active {
+            font-weight: 600;
+        }
+
+        .resume-tab.active::after,
+        .resume-tab:hover::after {
+            transform: scaleX(1);
+        }
+
+        .resume-modal__body {
+            padding: 22px clamp(18px, 3vw, 34px) 30px;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            font-size: 14px;
+            line-height: 1.65;
+        }
+
+        .resume-panel {
+            display: none;
+        }
+
+        .resume-panel.active {
+            display: block;
+        }
+
+        .resume-block+.resume-block {
+            margin-top: 24px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(13, 11, 26, 0.08);
+        }
+
+        .resume-block h3 {
+            font-size: 12.5px;
+            text-transform: uppercase;
+            letter-spacing: .09em;
+            color: var(--violet);
+            margin-bottom: 12px;
+        }
+
+        .resume-block p+p {
+            margin-top: 10px;
+        }
+
+        .resume-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px 24px;
+        }
+
+        .resume-item {
+            background: transparent;
+            border: none;
+            border-left: 2px solid rgba(91, 59, 209, 0.28);
+            border-radius: 0;
+            padding: 2px 0 2px 14px;
+        }
+
+        .resume-item+.resume-item {
+            margin-top: 16px;
+        }
+
+        .resume-grid .resume-item+.resume-item {
+            margin-top: 0;
+        }
+
+        .resume-item__top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 4px 12px;
+            align-items: baseline;
+            margin-bottom: 6px;
+        }
+
+        .resume-item__title {
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--ink);
+        }
+
+        .resume-item__sub {
+            font-size: 13px;
+            font-style: italic;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .resume-item__date {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--violet);
+        }
+
+        .resume-item ul {
+            padding-left: 18px;
+            color: var(--muted);
+        }
+
+        .resume-item li+li {
+            margin-top: 4px;
+        }
+
+        .resume-skill-label {
+            font-weight: 700;
+            color: var(--ink);
+            display: block;
+            margin-bottom: 4px;
+            font-size: 13.5px;
+        }
+
+        .resume-skill-list {
+            color: var(--muted);
+            font-size: 13.5px;
+        }
+
+        /* TABLET */
+        @media (max-width: 1024px) {
+            .resume-modal__card {
+                width: min(860px, 100%);
+            }
+
+            .nav__cta {
+                padding-right: 0;
+            }
+
+            .s1 .text {
+                left: 46vw;
+                width: min(460px, 48vw);
+                top: 25vh;
+            }
+
+            .s3 .text {
+                left: 48vw;
+                width: min(460px, 46vw);
+                top: 20vh;
+            }
+
+            .foot .brand {
+                bottom: 84px;
+                max-width: 46vw;
+            }
+
+            .foot .cols {
+                right: var(--pad);
+                bottom: 84px;
+                gap: 32px;
+            }
+        }
+
+        /* MOBILE & SHORT LANDSCAPE VIEWPORTS */
+        @media (max-width: 760px),
+        (max-height: 560px) {
+            .nav__links {
+                display: none;
+            }
+
+            .nav__cta {
+                padding-right: 0;
+                font-size: 14.5px;
+            }
+
+            section {
+                min-height: 100svh;
+                height: auto;
+            }
+
+            .hero {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                gap: 28px;
+                padding: clamp(76px, 13vh, 118px) var(--pad) 72px;
+                overflow: hidden;
+            }
+
+            .hero h1 {
+                position: relative;
+                top: auto;
+                left: auto;
+                right: auto;
+                font-size: clamp(30px, 8.6vw, 48px);
+                margin-top: 8px;
+            }
+
+            .hero__side {
+                position: relative;
+                top: auto;
+                bottom: auto;
+                left: auto;
+                right: auto;
+                width: min(440px, 100%);
+                margin-top: auto;
+            }
+
+            .hero__side .join {
+                margin-top: 18px;
+            }
+
+            .hero .flower--cosmos {
+                width: min(100vw, 460px);
+                left: -28vw;
+                bottom: -24vw;
+                opacity: 0.92;
+            }
+
+            .num {
+                font-size: clamp(72px, 19vw, 116px);
+            }
+
+            .title {
+                font-size: clamp(26px, 7vw, 38px);
+            }
+
+            .copy {
+                margin-top: 14px;
+                max-width: 100%;
+                font-size: 14.5px;
+            }
+
+            .join {
+                margin-top: 20px;
+                font-size: 15.5px;
+            }
+
+            .s1 {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                gap: 24px;
+                padding: clamp(74px, 12vh, 110px) var(--pad) 72px;
+            }
+
+            .s1 .flower--hang {
+                width: min(76vw, 360px);
+                left: -16vw;
+                top: -10vw;
+            }
+
+            .s1 .num {
+                position: relative;
+                top: auto;
+                left: auto;
+                right: auto;
+                align-self: flex-end;
+                z-index: 2;
+            }
+
+            .s1 .text {
+                position: relative;
+                left: auto;
+                right: auto;
+                width: 100%;
+                top: auto;
+                bottom: auto;
+                margin-top: auto;
+            }
+
+            .s2 {
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+                padding: clamp(74px, 12vh, 108px) var(--pad) clamp(190px, 32vh, 270px);
+            }
+
+            .s2 .text {
+                position: relative;
+                left: auto;
+                right: auto;
+                width: 100%;
+                top: auto;
+            }
+
+            .s2 .flower--iris {
+                width: min(70vw, 330px);
+                right: -14vw;
+                bottom: -14vw;
+            }
+
+            .s3 {
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                padding: clamp(220px, 36vh, 300px) var(--pad) 72px;
+            }
+
+            .s3 .flower--passion {
+                width: min(64vw, 300px);
+                left: -14vw;
+                top: 24px;
+            }
+
+            .s3 .text {
+                position: relative;
+                left: auto;
+                right: auto;
+                width: 100%;
+                top: auto;
+                bottom: auto;
+            }
+
+            .foot {
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+                gap: 20px;
+                padding: clamp(76px, 12vh, 112px) var(--pad) 76px;
+                height: auto;
+            }
+
+            .foot .cta,
+            .foot .brand,
+            .foot .cols {
+                position: static;
+                transform: none;
+                width: 100%;
+                max-width: none;
+            }
+
+            .foot .cta {
+                text-align: left;
+            }
+
+            .foot .cta .join {
+                margin-top: 18px;
+            }
+
+            .foot .brand {
+                margin-top: auto;
+                padding-top: clamp(130px, 22vh, 200px);
+            }
+
+            .foot .cols {
+                gap: 20px 36px;
+                flex-wrap: wrap;
+            }
+
+            .badge {
+                bottom: 16px;
+                font-size: 12px;
+            }
+
+            .resume-modal {
+                padding: 10px;
+            }
+
+            .resume-modal__card {
+                max-height: 90svh;
+            }
+
+            .resume-modal__head {
+                padding: 16px 16px 12px;
+            }
+
+            .resume-modal__tabs {
+                padding: 10px 16px 0;
+                gap: 16px;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                scrollbar-width: none;
+            }
+
+            .resume-modal__tabs::-webkit-scrollbar {
+                display: none;
+            }
+
+            .resume-tab {
+                white-space: nowrap;
+            }
+
+            .resume-modal__body {
+                padding: 16px 16px 24px;
+            }
+
+            .resume-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* =========================================================================
+           3D ROTATING PROJECT BOOKS SHELF & DEEP DETAIL SHEET
+           ========================================================================= */
+        .resume-shelf-cta {
+            margin-top: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 18px;
+            border: 1px solid var(--violet);
+            border-radius: 10px;
+            background: transparent;
+            color: var(--violet);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: .04em;
+            cursor: pointer;
+            transition: background .25s ease, color .25s ease;
+        }
+
+        .resume-shelf-cta:hover {
+            background: var(--violet);
+            color: #fff;
+        }
+
+        .resume-item--link {
+            cursor: pointer;
+            transition: border-color .25s ease, transform .25s ease;
+        }
+
+        .resume-item--link:hover {
+            border-left-color: var(--violet);
+            transform: translateX(3px);
+        }
+
+        .bookshelf-overlay {
+            --H: min(45vh, 30vw);
+            --cy: 41%;
+            position: fixed;
+            inset: 0;
+            z-index: 70;
+            background: var(--lilac);
+            color: var(--ink);
+            display: none;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .bookshelf-overlay.is-open {
+            display: block;
+        }
+
+        .bookshelf-grain {
+            position: absolute;
+            inset: 0;
+            z-index: 40;
+            pointer-events: none;
+            mix-blend-mode: multiply;
+            opacity: 0.42;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.35 0 0 0 0 0.30 0 0 0 0 0.55 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-size: 220px 220px;
+            background-repeat: repeat;
+        }
+
+        .shelf-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 30;
+            padding: 20px var(--pad);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            pointer-events: none;
+        }
+
+        .shelf-top>* {
+            pointer-events: auto;
+        }
+
+        .shelf-box-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            height: 32px;
+            padding: 0 14px;
+            border: 1px solid rgba(13, 11, 26, 0.36);
+            border-radius: 10px;
+            background: rgba(231, 227, 251, 0.85);
+            color: var(--ink);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background .25s ease, color .25s ease, border-color .25s ease;
+        }
+
+        .shelf-box-btn:hover {
+            background: var(--violet);
+            border-color: var(--violet);
+            color: #fff;
+        }
+
+        .shelf-counter {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--violet);
+        }
+
+        .shelf-shadow {
+            position: absolute;
+            left: 50%;
+            top: calc(var(--cy) + var(--H) * 0.47);
+            transform: translateX(-50%);
+            width: min(96vw, calc(var(--H) * 3.6));
+            height: calc(var(--H) * 0.26);
+            background: radial-gradient(50% 50% at 50% 40%,
+                    rgba(40, 24, 96, 0.28),
+                    rgba(40, 24, 96, 0.08) 55%,
+                    transparent 72%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .shelf-stage-wrap {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: calc(var(--cy) - var(--H) / 2 - 50px);
+            height: calc(var(--H) + 100px);
+            perspective: 1400px;
+            perspective-origin: 50% 50%;
+            z-index: 10;
+            touch-action: pan-y;
+            cursor: grab;
+        }
+
+        .shelf-stage-wrap:active {
+            cursor: grabbing;
+        }
+
+        .shelf-stage {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 0;
+            height: 0;
+            transform-style: preserve-3d;
+        }
+
+        .book {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 0;
+            height: 0;
+            transform-style: preserve-3d;
+            will-change: transform;
+            cursor: pointer;
+        }
+
+        .book-face {
+            position: absolute;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .book-face::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: #070512;
+            opacity: var(--shade, 0);
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+        .book-face.sp {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 13px 6px;
+            color: #fff;
+            border-top: 3px solid rgba(244, 240, 232, 0.55);
+            border-bottom: 3px solid rgba(244, 240, 232, 0.45);
+            border-left: 1px solid rgba(255, 255, 255, 0.25);
+            border-right: 1px solid rgba(0, 0, 0, 0.42);
+            box-shadow: inset 3px 0 8px rgba(255, 255, 255, 0.16), inset -4px 0 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .book-face.sp::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background:
+                linear-gradient(90deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.05) 26%, rgba(0, 0, 0, 0.08) 72%, rgba(0, 0, 0, 0.42) 100%),
+                repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 1px, transparent 1px, transparent 3px);
+        }
+
+        .book-sp-rib {
+            width: 84%;
+            height: 3px;
+            border-radius: 2px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(0, 0, 0, 0.42));
+            box-shadow: 0 2px 3px rgba(0, 0, 0, 0.28);
+            position: relative;
+            z-index: 1;
+            flex-shrink: 0;
+        }
+
+        .book-sp-icon {
+            width: 62%;
+            max-width: 24px;
+            height: auto;
+            opacity: 0.94;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .book-sp-num {
+            font-size: 8.5px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            padding: 2px 5px;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .book-sp-title {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-height: 54%;
+            color: rgba(255, 255, 255, 0.96);
+            position: relative;
+            z-index: 1;
+        }
+
+        .book-sp-band {
+            width: 72%;
+            height: 2px;
+            background: rgba(244, 240, 232, 0.72);
+            position: relative;
+            z-index: 1;
+        }
+
+        .book-face.cv {
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.25),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+                inset -2px 0 4px rgba(0, 0, 0, 0.28),
+                0 34px 60px -30px rgba(20, 12, 54, 0.62);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 0;
+            color: #fff;
+            border-left: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .book-face.cv::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            background:
+                linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0px, rgba(0, 0, 0, 0.38) 5px, rgba(255, 255, 255, 0.1) 9px, transparent 18px),
+                repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 1px, transparent 1px, transparent 4px);
+        }
+
+        .book-face.bk {
+            box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.45);
+            border-right: 2px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .book-face.pg-edge {
+            border-radius: 1px;
+            background:
+                linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0%, transparent 12%, transparent 88%, rgba(0, 0, 0, 0.18) 100%),
+                repeating-linear-gradient(90deg, #f5f1e8 0px, #f5f1e8 2px, #e1dacb 2px, #e1dacb 3px);
+            box-shadow: inset 2px 0 6px rgba(0, 0, 0, 0.24), inset -2px 0 6px rgba(0, 0, 0, 0.24);
+        }
+
+        .book-face.pg-top,
+        .book-face.pg-bot {
+            border-radius: 1px;
+            background:
+                linear-gradient(90deg, rgba(0, 0, 0, 0.16) 0%, transparent 14%, transparent 88%, rgba(0, 0, 0, 0.12) 100%),
+                repeating-linear-gradient(0deg, #f5f1e8 0px, #f5f1e8 2px, #e3dccd 2px, #e3dccd 3px);
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.22);
+        }
+
+        .book-cv-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: var(--cv-vis, 1);
+        }
+
+        .book-cv-topper {
+            position: relative;
+            z-index: 2;
+            background: rgba(244, 240, 232, 0.94);
+            color: #141225;
+            padding: 7px 14px 7px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: clamp(7.5px, 0.68vw, 9.5px);
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            border-bottom: 1.5px solid rgba(20, 18, 37, 0.14);
+            opacity: var(--cv-vis, 1);
+        }
+
+        .book-cv-art {
+            flex: 1;
+            display: grid;
+            place-items: center;
+            position: relative;
+            z-index: 2;
+            padding: 4% 10%;
+            opacity: var(--cv-vis, 1);
+        }
+
+        .book-cv-art svg {
+            width: 62%;
+            height: auto;
+            max-height: 100%;
+            opacity: 0.96;
+            filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.28));
+        }
+
+        .book-cv-bottom {
+            position: relative;
+            z-index: 2;
+            padding: 10px 18px 14px 14px;
+            background: linear-gradient(180deg, rgba(8, 6, 18, 0) 0%, rgba(8, 6, 18, 0.62) 100%);
+            opacity: var(--cv-vis, 1);
+        }
+
+        .book-cv-title {
+            font-size: clamp(14px, 1.55vw, 24px);
+            font-weight: 800;
+            line-height: 1.08;
+            letter-spacing: -0.02em;
+            color: #fff;
+        }
+
+        .book-cv-sub {
+            margin-top: 5px;
+            font-size: clamp(8px, 0.7vw, 10.5px);
+            line-height: 1.3;
+            color: rgba(255, 255, 255, 0.86);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .book-cv-tag {
+            display: inline-block;
+            margin-top: 7px;
+            padding: 2px 6px;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            font-size: 7.5px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #fff;
+        }
+
+        .shelf-play {
+            position: absolute;
+            z-index: 20;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1.5px solid var(--violet);
+            background: rgba(231, 227, 251, 0.92);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--violet);
+            transform: translate(-50%, -50%) scale(0);
+            will-change: transform;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(13, 11, 26, 0.16);
+        }
+
+        .shelf-play svg {
+            width: 12px;
+            height: 12px;
+            margin-left: 2px;
+            fill: currentColor;
+        }
+
+        .shelf-caption {
+            position: absolute;
+            left: 50%;
+            top: calc(var(--cy) + var(--H) / 2 + 5.2vh);
+            transform: translateX(-50%);
+            display: grid;
+            justify-items: center;
+            gap: 8px;
+            z-index: 20;
+            pointer-events: none;
+            width: min(86vw, 700px);
+        }
+
+        .cap-mask {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+        }
+
+        .cap-mask>span {
+            grid-area: 1 / 1;
+            display: block;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+            will-change: transform;
+        }
+
+        .cap-title {
+            font-weight: 700;
+            font-size: clamp(24px, 3.1vw, 44px);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+        }
+
+        .cap-sub {
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--violet);
+            padding: 2px 0;
+        }
+
+        .shelf-arrow {
+            position: absolute;
+            top: calc(var(--cy) + var(--H) / 2 + 5.2vh + 18px);
+            transform: translate(-50%, -50%);
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--violet);
+            background: none;
+            border: none;
+            cursor: pointer;
+            z-index: 22;
+        }
+
+        .shelf-arrow.prev {
+            left: calc(50% - min(25vw, 310px));
+        }
+
+        .shelf-arrow.next {
+            left: calc(50% + min(25vw, 310px));
+        }
+
+        .shelf-arrow svg {
+            width: 24px;
+            height: 12px;
+            stroke: currentColor;
+            stroke-width: 1.5;
+            fill: none;
+        }
+
+        /* DETAIL SHEET */
+        .book-detail {
+            position: fixed;
+            inset: 0;
+            z-index: 80;
+            background: var(--lilac);
+            color: var(--ink);
+            display: none;
+            overflow: hidden;
+            will-change: clip-path;
+        }
+
+        .book-detail.is-open {
+            display: block;
+        }
+
+        .book-detail-top {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 85;
+            padding: 20px var(--pad);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: linear-gradient(180deg, var(--lilac) 65%, rgba(231, 227, 251, 0) 100%);
+            pointer-events: none;
+        }
+
+        .book-detail-top>* {
+            pointer-events: auto;
+        }
+
+        .book-detail-nav {
+            display: flex;
+            gap: 8px;
+        }
+
+        .book-detail-grid {
+            width: 100%;
+            height: 100%;
+            padding: 88px var(--pad) 48px;
+            max-width: 1260px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: clamp(24px, 4vw, 64px);
+            align-items: center;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+
+        .book-detail-left {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .d-mask {
+            overflow: hidden;
+        }
+
+        .d-line {
+            display: block;
+            will-change: transform;
+        }
+
+        .d-sub {
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--violet);
+        }
+
+        .d-title {
+            font-weight: 800;
+            font-size: clamp(32px, 4.4vw, 64px);
+            line-height: 1.02;
+            letter-spacing: -0.03em;
+            color: var(--ink);
+        }
+
+        .d-meta {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .d-synopsis {
+            font-size: 15.5px;
+            line-height: 1.65;
+            color: var(--ink);
+            max-width: 56ch;
+        }
+
+        .d-points-title {
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--violet);
+            margin-top: 6px;
+        }
+
+        .d-points {
+            padding-left: 18px;
+            color: var(--muted);
+            font-size: 14.5px;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .d-actions {
+            margin-top: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .book-detail-right {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .book-poster-svg {
+            width: min(360px, 100%);
+            height: auto;
+            max-height: 74vh;
+            display: block;
+            box-shadow: 0 32px 70px rgba(13, 11, 26, 0.24);
+        }
+
+        @media (max-width: 767px) {
+            .bookshelf-overlay {
+                --H: min(64vw, 38svh);
+                --cy: 41%;
+            }
+
+            .shelf-arrow {
+                top: auto;
+                bottom: 58px;
+                transform: none;
+            }
+
+            .shelf-arrow.prev {
+                left: 14px;
+            }
+
+            .shelf-arrow.next {
+                left: auto;
+                right: 14px;
+            }
+
+            .shelf-caption {
+                top: calc(var(--cy) + var(--H) / 2 + 2.6vh);
+                gap: 6px;
+            }
+
+            .cap-title {
+                font-size: 24px;
+            }
+
+            .book-detail-grid {
+                grid-template-columns: 1fr;
+                padding: 76px var(--pad) 48px;
+                gap: 24px;
+                align-items: start;
+            }
+
+            .book-detail-right {
+                order: -1;
+                height: auto;
+            }
+
+            .book-poster-svg {
+                width: min(240px, 68vw);
+                max-height: 44svh;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .reveal,
+            .hero__side,
+            .hero h1 .line span {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+    </style>
 </head>
 
-<body data-bs-spy="scroll" data-bs-target="#main-navbar" data-bs-offset="70">
+<body>
+    <div class="loader" id="loader">
+        <svg viewBox="0 0 40 40" fill="#0d0b1a" aria-hidden="true">
+            <path
+                d="M20 0c1.2 11.5 8.5 18.8 20 20-11.5 1.2-18.8 8.5-20 20-1.2-11.5-8.5-18.8-20-20C11.5 18.8 18.8 11.5 20 0z" />
+        </svg>
+    </div>
 
-    <!-- Navbar -->
-    <nav id="main-navbar" class="navbar navbar-expand-lg navbar-dark fixed-top">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="#home">FAIZAL<span class="text-accent">.</span></a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-                </ul>
-            </div>
+    <nav class="nav" aria-label="Primary">
+        <a class="logo" href="#top" aria-label="Home">
+            <svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true">
+                <path
+                    d="M20 0c1.2 11.5 8.5 18.8 20 20-11.5 1.2-18.8 8.5-20 20-1.2-11.5-8.5-18.8-20-20C11.5 18.8 18.8 11.5 20 0z" />
+            </svg>
+        </a>
+        <div class="nav__links">
+            <a href="#about">Profile</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
         </div>
+        <a class="nav__cta" href="#resume" data-open-resume="overview">Full Resume</a>
     </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero d-flex align-items-center min-vh-100">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-6 text-center text-lg-start mb-5 mb-lg-0 slide-up">
-                    <p class="text-accent mb-2">Hello, I'm</p>
-                    <h1 class="display-2 fw-bold mb-3">Muhammed Faizal</h1>
-                    <h2 class="h3 mb-4 text-secondary">Flutter Developer</h2>
-                    <p class="lead mb-4">I build exceptional and accessible digital experiences for mobile and web
-                        platforms. Passionate about creating elegant solutions to complex problems.</p>
-                    <div class="d-flex gap-3 justify-content-center justify-content-lg-start">
-                        <a href="#projects" class="btn btn-accent px-4 py-2">View My Work</a>
-                        <a href="#contact" class="btn btn-outline-light px-4 py-2">Contact Me</a>
-                    </div>
-                    <div class="social-links mt-5">
-                        <a href="#" target="_blank"><i class="fab fa-github"></i></a>
-                        <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
-                        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    <canvas id="bee"></canvas>
+
+    <main>
+        <section class="hero" id="top" data-theme="light">
+            <h1 data-speed="0.55">
+                <span class="line"><span>Muhammed Faizal M</span></span>
+                <span class="line"><span>Flutter Developer</span></span>
+            </h1>
+            <img class="flower flower--cosmos" data-speed="-0.25" data-rot="8"
+                src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261017_132919_c994332b-7f9d-43b5-933d-1e94faa91dd4.png"
+                alt="">
+            <div class="hero__side">
+                <p>Building scalable, high-performance cross-platform mobile apps with Flutter, Dart &amp; Clean
+                    Architecture.</p>
+                <a class="join" href="#about">
+                    <i>
+                        <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"
+                            aria-hidden="true">
+                            <path d="M3 1l4 4-4 4" />
+                        </svg>
+                    </i>
+                    Explore Profile
+                </a>
+            </div>
+        </section>
+
+        <section class="s1" id="about" data-theme="light">
+            <img class="flower flower--hang" data-speed="0.35" data-rot="-6"
+                src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261017_132924_764b726d-d37a-44cc-8eba-662d823d9a4c.png"
+                alt="">
+            <div class="num reveal">01</div>
+            <div class="text">
+                <h2 class="title reveal d1">Profile &amp;<br>Technical<br>Craft</h2>
+                <p class="copy reveal d2">Results-driven Flutter Developer with expertise in Dart, Firebase, REST APIs,
+                    GetX, Provider, Bloc, Clean Architecture, SQLite, Hive, MySQL, and Figma. Focused on intuitive UI,
+                    performance optimization, and production-ready mobile solutions.</p>
+                <a class="join reveal d3" href="#resume" data-open-resume="overview">
+                    <i>
+                        <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"
+                            aria-hidden="true">
+                            <path d="M3 1l4 4-4 4" />
+                        </svg>
+                    </i>
+                    View Skills &amp; Summary
+                </a>
+            </div>
+        </section>
+
+        <section class="s2" id="experience" data-theme="dark">
+            <div class="text">
+                <div class="num reveal">02</div>
+                <h2 class="title reveal d1">Experience &amp;<br>Education</h2>
+                <p class="copy reveal d2">Software Developer (Flutter) at Softroniics Technologies (Sep 2024 – Present)
+                    and Flutter Developer Intern at Mentorow Technologies, Kochi (Feb – Jul 2024). Trained at Brototype
+                    &amp; Travancore College, Trivandrum.</p>
+                <a class="join reveal d3" href="#resume" data-open-resume="experience">
+                    <i>
+                        <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"
+                            aria-hidden="true">
+                            <path d="M3 1l4 4-4 4" />
+                        </svg>
+                    </i>
+                    View Experience &amp; Education
+                </a>
+            </div>
+            <img class="flower flower--iris" data-speed="-0.3" data-rot="10"
+                src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261017_132926_a7892ae5-8052-4e4b-96a8-ccbdcaaaa5ad.png"
+                alt="">
+        </section>
+
+        <section class="s3" id="projects" data-theme="light">
+            <img class="flower flower--passion" data-speed="-0.2" data-rot="-10"
+                src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261017_132921_d71538ea-5066-4372-963a-2f2d6468374f.png"
+                alt="">
+            <div class="text">
+                <div class="num reveal">03</div>
+                <h2 class="title reveal d1">Production<br>Apps &amp; Builds</h2>
+                <p class="copy reveal d2">Featured Flutter builds including Blessing App, NCC Management App, Expenxo,
+                    Chatifly, and AutoResQ — alongside mini apps like Musico, QR Scanner, Language Translator, Weather
+                    App, Encrypta, Currency Converter, and Bingo Game.</p>
+                <a class="join reveal d3" href="#projects-shelf" data-open-shelf="0">
+                    <i>
+                        <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"
+                            aria-hidden="true">
+                            <path d="M3 1l4 4-4 4" />
+                        </svg>
+                    </i>
+                    Explore All Projects
+                </a>
+            </div>
+        </section>
+
+        <section class="s2" id="skills" data-theme="dark">
+            <div class="text">
+                <div class="num reveal">04</div>
+                <h2 class="title reveal d1">Technical<br>Stack &amp; Tools</h2>
+                <p class="copy reveal d2">Dart, Java, C, JavaScript &amp; OOP · Flutter, Firebase, REST APIs, HTML &amp;
+                    CSS · GetX, Provider &amp; Bloc · Firestore, Realtime DB, SQLite, Hive, SharedPreferences &amp;
+                    MySQL · Git, GitHub, Postman, Android Studio, VS Code &amp; Figma.</p>
+                <a class="join reveal d3" href="#resume" data-open-resume="overview">
+                    <i>
+                        <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"
+                            aria-hidden="true">
+                            <path d="M3 1l4 4-4 4" />
+                        </svg>
+                    </i>
+                    View Full Skill Matrix
+                </a>
+            </div>
+            <img class="flower flower--iris" data-speed="-0.3" data-rot="10"
+                src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261017_132926_a7892ae5-8052-4e4b-96a8-ccbdcaaaa5ad.png"
+                alt="">
+        </section>
+
+        <section class="s3" id="education" data-theme="light">
+            <img class="flower flower--passion" data-speed="-0.2" data-rot="-10"
+                src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261017_132921_d71538ea-5066-4372-963a-2f2d6468374f.png"
+                alt="">
+            <div class="text">
+                <div class="num reveal">05</div>
+                <h2 class="title reveal d1">Education &amp;<br>Foundation</h2>
+                <p class="copy reveal d2">Flutter Development Program at Brototype, Trivandrum (Mar 2023 – Dec 2023)
+                    and Bachelor’s Degree at Travancore College, Trivandrum (2018 – 2021).</p>
+                <a class="join reveal d3" href="#resume" data-open-resume="experience">
+                    <i>
+                        <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"
+                            aria-hidden="true">
+                            <path d="M3 1l4 4-4 4" />
+                        </svg>
+                    </i>
+                    View Education &amp; Experience
+                </a>
+            </div>
+        </section>
+
+        <section class="foot" id="contact" data-theme="light">
+            <div class="cta">
+                <h2 class="title reveal">Let’s build your next app</h2>
+                <a class="join reveal d1" href="mailto:mhdfaizalofficial@gmail.com">
+                    <i>
+                        <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"
+                            aria-hidden="true">
+                            <path d="M3 1l4 4-4 4" />
+                        </svg>
+                    </i>
+                    mhdfaizalofficial@gmail.com
+                </a>
+            </div>
+            <div class="brand reveal">
+                <strong>Muhammed Faizal M</strong>
+                <span>Flutter Developer · +91 8075374600</span>
+            </div>
+            <div class="cols reveal d1">
+                <div>
+                    <a href="#" aria-label="LinkedIn">LinkedIn</a>
+                    <a href="#" aria-label="GitHub">GitHub</a>
+                    <a href="#" aria-label="Portfolio">Portfolio</a>
+                </div>
+                <div>
+                    <a href="tel:+918075374600">+91 8075374600</a>
+                    <a href="mailto:mhdfaizalofficial@gmail.com">Email Me</a>
+                    <a href="#resume" data-open-resume="overview">Full Resume</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="resume-modal" id="resumeModal" aria-hidden="true" role="dialog" aria-modal="true"
+        aria-labelledby="resumeModalTitle">
+        <div class="resume-modal__card">
+            <div class="resume-modal__head">
+                <div>
+                    <h2 id="resumeModalTitle">MUHAMMED FAIZAL M — Flutter Developer</h2>
+                    <div class="resume-modal__meta">
+                        <a href="tel:+918075374600">+91 8075374600</a>
+                        <a href="mailto:mhdfaizalofficial@gmail.com">mhdfaizalofficial@gmail.com</a>
+                        <a href="#">LinkedIn</a>
+                        <a href="#">GitHub</a>
+                        <a href="#">Portfolio</a>
                     </div>
                 </div>
-                <div class="col-lg-6 text-center fade-in">
-                    <div class="profile-img-container">
-                        <img src="https://via.placeholder.com/400" alt="Muhammed Faizal"
-                            class="img-fluid rounded-circle profile-img">
+                <button class="resume-modal__close" id="resumeClose" type="button"
+                    aria-label="Close resume">&times;</button>
+            </div>
+            <div class="resume-modal__tabs" role="tablist">
+                <button class="resume-tab active" type="button" role="tab" aria-selected="true"
+                    data-tab="overview">Profile &amp; Skills</button>
+                <button class="resume-tab" type="button" role="tab" aria-selected="false"
+                    data-tab="experience">Experience &amp; Education</button>
+                <button class="resume-tab" type="button" role="tab" aria-selected="false"
+                    data-tab="projects">Projects</button>
+            </div>
+            <div class="resume-modal__body">
+                <div class="resume-panel active" role="tabpanel" data-panel="overview">
+                    <div class="resume-block">
+                        <h3>Profile Summary</h3>
+                        <p>Results-driven Flutter Developer with professional experience in building scalable,
+                            high-performance cross-platform mobile applications using Flutter and Dart. Strong expertise
+                            in Firebase integration, REST API development, clean architecture, and modern state
+                            management solutions such as GetX, Provider, and Bloc.</p>
+                        <p>Proven ability to design intuitive user interfaces, optimize application performance, and
+                            implement secure and maintainable solutions. Experienced in delivering production-ready
+                            applications in agile environments. Passionate about creating impactful mobile solutions and
+                            continuously learning emerging technologies.</p>
+                    </div>
+                    <div class="resume-block">
+                        <h3>Technical Skills</h3>
+                        <div class="resume-grid">
+                            <div class="resume-item">
+                                <span class="resume-skill-label">Programming Languages</span>
+                                <span class="resume-skill-list">Dart, Java, C, JavaScript, OOP Concepts</span>
+                            </div>
+                            <div class="resume-item">
+                                <span class="resume-skill-label">Frameworks &amp; Technologies</span>
+                                <span class="resume-skill-list">Flutter, Firebase, REST APIs, HTML, CSS</span>
+                            </div>
+                            <div class="resume-item">
+                                <span class="resume-skill-label">State Management</span>
+                                <span class="resume-skill-list">GetX, Provider, Bloc</span>
+                            </div>
+                            <div class="resume-item">
+                                <span class="resume-skill-label">Database &amp; Storage</span>
+                                <span class="resume-skill-list">Firebase Firestore, Realtime Database, SQLite, Hive,
+                                    SharedPreferences, MySQL</span>
+                            </div>
+                            <div class="resume-item">
+                                <span class="resume-skill-label">Tools &amp; Platforms</span>
+                                <span class="resume-skill-list">Git, GitHub, Postman, Android Studio, VS Code,
+                                    Figma</span>
+                            </div>
+                            <div class="resume-item">
+                                <span class="resume-skill-label">Other Skills</span>
+                                <span class="resume-skill-list">Clean Architecture, MVC Pattern, API Integration, JSON
+                                    Parsing, Performance Optimization</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resume-panel" role="tabpanel" data-panel="experience">
+                    <div class="resume-block">
+                        <h3>Experience</h3>
+                        <div class="resume-item">
+                            <div class="resume-item__top">
+                                <span class="resume-item__title">Software Developer (Flutter) — Softroniics
+                                    Technologies</span>
+                                <span class="resume-item__date">September 2024 – Present</span>
+                            </div>
+                            <ul>
+                                <li>Developed and maintained scalable Flutter applications using clean architecture and
+                                    modular design principles.</li>
+                                <li>Implemented efficient state management using GetX, Provider, and Bloc.</li>
+                                <li>Integrated Firebase services including Authentication, Firestore, Cloud Messaging,
+                                    and Storage.</li>
+                                <li>Built and integrated secure REST APIs for backend communication.</li>
+                                <li>Improved application performance, reducing load time and increasing responsiveness.
+                                </li>
+                                <li>Collaborated with designers using Figma to implement modern and responsive UI/UX.
+                                </li>
+                                <li>Participated in code reviews and contributed to improving overall code quality.</li>
+                                <li>Delivered multiple production-ready features in agile development environments.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="resume-block">
+                        <h3>Internship Experience</h3>
+                        <div class="resume-item">
+                            <div class="resume-item__top">
+                                <span class="resume-item__title">Flutter Developer Intern</span>
+                                <span class="resume-item__date">Feb 2024 – Jul 2024</span>
+                            </div>
+                            <div class="resume-item__sub">Mentorow Technologies, Kochi, Kerala</div>
+                            <ul>
+                                <li>Built Flutter applications and reusable UI components.</li>
+                                <li>Learned Firebase integration and REST API communication.</li>
+                                <li>Worked with clean architecture and modular code structure.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="resume-block">
+                        <h3>Education</h3>
+                        <div class="resume-item">
+                            <div class="resume-item__top">
+                                <span class="resume-item__title">Flutter Development Program</span>
+                                <span class="resume-item__date">Mar 2023 – Dec 2023</span>
+                            </div>
+                            <div class="resume-item__sub">Brototype, Trivandrum</div>
+                        </div>
+                        <div class="resume-item">
+                            <div class="resume-item__top">
+                                <span class="resume-item__title">Bachelor’s Degree</span>
+                                <span class="resume-item__date">2018 – 2021</span>
+                            </div>
+                            <div class="resume-item__sub">Travancore College, Trivandrum</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resume-panel" role="tabpanel" data-panel="projects">
+                    <div class="resume-block">
+                        <h3>Interactive 3D Archive</h3>
+                        <button class="resume-shelf-cta" type="button" data-open-shelf="0">Open 3D Project Bookshelf
+                            &rarr;</button>
+                    </div>
+                    <div class="resume-block">
+                        <h3>Projects</h3>
+                        <div class="resume-item resume-item--link" data-open-shelf="0">
+                            <div class="resume-item__top">
+                                <span class="resume-item__title">Blessing App</span>
+                            </div>
+                            <div class="resume-item__sub">Islamic Lifestyle Companion Application</div>
+                            <ul>
+                                <li>Implemented accurate prayer time tracking based on user location.</li>
+                                <li>Developed fasting tracker with reminders and progress monitoring.</li>
+                                <li>Integrated Quran reading module with structured navigation.</li>
+                                <li>Built prayer reminder notification system.</li>
+                                <li>Designed responsive and intuitive user interface.</li>
+                                <li>Implemented clean architecture for scalability and performance.</li>
+                            </ul>
+                        </div>
+                        <div class="resume-item resume-item--link" data-open-shelf="1">
+                            <div class="resume-item__top">
+                                <span class="resume-item__title">NCC Management App</span>
+                            </div>
+                            <div class="resume-item__sub">Cadet and Officer Communication System</div>
+                            <ul>
+                                <li>Built cadet attendance tracking system.</li>
+                                <li>Developed officer-cadet communication modules.</li>
+                                <li>Integrated Firebase Firestore for real-time updates.</li>
+                                <li>Implemented secure role-based authentication system.</li>
+                                <li>Improved communication efficiency between cadets and officers.</li>
+                            </ul>
+                        </div>
+                        <div class="resume-item resume-item--link" data-open-shelf="2">
+                            <div class="resume-item__top">
+                                <span class="resume-item__title">Expenxo</span>
+                            </div>
+                            <div class="resume-item__sub">Personal Expense Tracker Application</div>
+                            <ul>
+                                <li>Developed categorized expense tracking system.</li>
+                                <li>Built monthly and daily expense reports.</li>
+                                <li>Implemented Hive and SQLite for fast local storage.</li>
+                                <li>Created dashboard with financial insights.</li>
+                            </ul>
+                        </div>
+                        <div class="resume-item resume-item--link" data-open-shelf="3">
+                            <div class="resume-item__top">
+                                <span class="resume-item__title">Chatifly</span>
+                            </div>
+                            <div class="resume-item__sub">Real-Time Chat Application</div>
+                            <ul>
+                                <li>Developed one-to-one and group chat functionality.</li>
+                                <li>Integrated Firebase Authentication and Firestore.</li>
+                                <li>Implemented push notifications using Firebase Cloud Messaging.</li>
+                                <li>Built scalable clean architecture.</li>
+                            </ul>
+                        </div>
+                        <div class="resume-item resume-item--link" data-open-shelf="4">
+                            <div class="resume-item__top">
+                                <span class="resume-item__title">AutoResQ</span>
+                            </div>
+                            <div class="resume-item__sub">Emergency Assistance Application</div>
+                            <ul>
+                                <li>Built emergency reporting system.</li>
+                                <li>Implemented live location tracking using Google Maps API.</li>
+                                <li>Developed mechanic locator system.</li>
+                                <li>Integrated real-time notifications.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="resume-block">
+                        <h3>Mini Projects</h3>
+                        <div class="resume-item">
+                            <span class="resume-skill-list">Musico, QR Scanner, Language Translator, Weather App,
+                                Encrypta, Currency Converter, Bingo Game</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- About Section -->
-    <section id="about" class="py-5">
-        <div class="container py-5">
-            <h2 class="section-title text-center mb-5">About <span class="text-accent">Me</span></h2>
-            <div class="row align-items-center">
-                <div class="col-lg-5 mb-4 mb-lg-0 slide-up">
-                    <img src="https://via.placeholder.com/500x400" alt="About Me" class="img-fluid rounded-4 shadow-lg">
-                </div>
-                <div class="col-lg-7 px-lg-5 fade-in">
-                    <p class="lead">Hi! I'm Muhammed Faizal, a passionate software developer specializing in Flutter and
-                        cross-platform mobile development.</p>
-                    <p>My career goal is to build impactful applications that solve real-world problems while delivering
-                        a seamless user experience. I thrive in environments where I can learn new technologies and
-                        apply them to challenging projects.</p>
-                    <p>With a strong foundation in frontend and mobile technologies, I am always eager to collaborate
-                        with diverse teams and contribute to open-source communities. When I'm not coding, you can find
-                        me exploring new tech trends, reading, or working on personal projects.</p>
-                </div>
+    <div class="badge">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <circle cx="6" cy="6" r="4.2" />
+            <circle cx="14" cy="6" r="4.2" opacity=".75" />
+            <circle cx="6" cy="14" r="4.2" opacity=".75" />
+            <circle cx="14" cy="14" r="4.2" />
+        </svg>
+        Made by <b>Faizal</b>
+    </div>
+
+    <!-- 3D Rotating Project Books Shelf -->
+    <div class="bookshelf-overlay" id="projectsShelf" aria-hidden="true" role="dialog" aria-modal="true"
+        aria-label="3D Flutter Projects Archive">
+        <div class="bookshelf-grain" aria-hidden="true"></div>
+
+        <div class="shelf-top">
+            <button type="button" class="shelf-box-btn" id="shelfClose">CLOSE / ESC</button>
+            <span class="shelf-counter" id="shelfCounter">01 / 12</span>
+        </div>
+
+        <div class="shelf-shadow" aria-hidden="true"></div>
+
+        <div class="shelf-stage-wrap" id="shelfWrap" aria-label="3D Project Bookshelf">
+            <div class="shelf-stage" id="shelfStage"></div>
+        </div>
+
+        <button type="button" class="shelf-play" id="shelfPlay" aria-label="Open project details">
+            <svg viewBox="0 0 12 12" aria-hidden="true">
+                <polygon points="2,1 11,6 2,11" />
+            </svg>
+        </button>
+
+        <div class="shelf-caption" aria-live="polite">
+            <div class="cap-mask" id="capTitleMask"></div>
+            <div class="cap-mask" id="capSubMask"></div>
+        </div>
+
+        <button type="button" class="shelf-arrow prev" id="shelfPrev" aria-label="Previous project">
+            <svg viewBox="0 0 24 12" aria-hidden="true">
+                <path d="M6 1L1 6l5 5M1 6h23" />
+            </svg>
+        </button>
+        <button type="button" class="shelf-arrow next" id="shelfNext" aria-label="Next project">
+            <svg viewBox="0 0 24 12" aria-hidden="true">
+                <path d="M18 1l5 5-5 5M23 6H0" />
+            </svg>
+        </button>
+    </div>
+
+    <!-- Full-Screen Project Detail Sheet -->
+    <aside class="book-detail" id="bookDetail" aria-hidden="true" role="dialog" aria-modal="true"
+        aria-labelledby="bdTitle">
+        <div class="book-detail-top">
+            <button type="button" class="shelf-box-btn" id="bdClose">BACK TO BOOKS / ESC</button>
+            <div class="book-detail-nav">
+                <button type="button" class="shelf-box-btn" id="bdPrev">&larr; PREV</button>
+                <button type="button" class="shelf-box-btn" id="bdNext">NEXT &rarr;</button>
             </div>
         </div>
-    </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="py-5 bg-darker">
-        <div class="container py-5">
-            <h2 class="section-title text-center mb-5">My <span class="text-accent">Skills</span></h2>
-            <div class="row g-4 justify-content-center">
-                <!-- Skill Cards -->
-                <div class="col-6 col-md-4 col-lg-3">
-                    <div class="skill-card text-center p-4 rounded-4 shadow">
-                        <i class="fab fa-html5 fa-3x mb-3 text-accent"></i>
-                        <h5 class="mb-0">HTML5</h5>
-                    </div>
+        <div class="book-detail-grid">
+            <div class="book-detail-left">
+                <div class="d-mask"><span class="d-line d-sub" id="bdSub"></span></div>
+                <div class="d-mask">
+                    <h2 class="d-line d-title" id="bdTitle"></h2>
                 </div>
-                <div class="col-6 col-md-4 col-lg-3">
-                    <div class="skill-card text-center p-4 rounded-4 shadow">
-                        <i class="fab fa-css3-alt fa-3x mb-3 text-accent"></i>
-                        <h5 class="mb-0">CSS3</h5>
-                    </div>
+                <div class="d-mask">
+                    <p class="d-line d-meta" id="bdMeta"></p>
                 </div>
-                <div class="col-6 col-md-4 col-lg-3">
-                    <div class="skill-card text-center p-4 rounded-4 shadow">
-                        <i class="fab fa-js fa-3x mb-3 text-accent"></i>
-                        <h5 class="mb-0">JavaScript</h5>
-                    </div>
+                <div class="d-mask">
+                    <p class="d-line d-synopsis" id="bdSynopsis"></p>
                 </div>
-                <div class="col-6 col-md-4 col-lg-3">
-                    <div class="skill-card text-center p-4 rounded-4 shadow">
-                        <i class="fab fa-bootstrap fa-3x mb-3 text-accent"></i>
-                        <h5 class="mb-0">Bootstrap</h5>
-                    </div>
+                <div class="d-mask">
+                    <span class="d-line d-points-title">Key Implementation &amp; Highlights</span>
                 </div>
-                <div class="col-6 col-md-4 col-lg-3">
-                    <div class="skill-card text-center p-4 rounded-4 shadow">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg"
-                            alt="Flutter" width="48" class="mb-3 skill-icon">
-                        <h5 class="mb-0">Flutter</h5>
-                    </div>
+                <div class="d-mask">
+                    <ul class="d-line d-points" id="bdPoints"></ul>
                 </div>
-                <div class="col-6 col-md-4 col-lg-3">
-                    <div class="skill-card text-center p-4 rounded-4 shadow">
-                        <i class="fab fa-python fa-3x mb-3 text-accent"></i>
-                        <h5 class="mb-0">Python</h5>
-                    </div>
-                </div>
-                <div class="col-6 col-md-4 col-lg-3">
-                    <div class="skill-card text-center p-4 rounded-4 shadow">
-                        <i class="fab fa-git-alt fa-3x mb-3 text-accent"></i>
-                        <h5 class="mb-0">Git</h5>
-                    </div>
-                </div>
-                <div class="col-6 col-md-4 col-lg-3">
-                    <div class="skill-card text-center p-4 rounded-4 shadow">
-                        <i class="fas fa-database fa-3x mb-3 text-accent"></i>
-                        <h5 class="mb-0">Databases</h5>
-                    </div>
-                </div>
-                <div class="col-6 col-md-4 col-lg-3">
-                    <div class="skill-card text-center p-4 rounded-4 shadow">
-                        <i class="fab fa-node-js fa-3x mb-3 text-accent"></i>
-                        <h5 class="mb-0">Node.js</h5>
-                    </div>
-                </div>
-                <div class="col-6 col-md-4 col-lg-3">
-                    <div class="skill-card text-center p-4 rounded-4 shadow">
-                        <i class="fab fa-react fa-3x mb-3 text-accent"></i>
-                        <h5 class="mb-0">React</h5>
+                <div class="d-mask">
+                    <div class="d-line d-actions">
+                        <button type="button" class="shelf-box-btn" id="bdBackBtn">Return to 3D Shelf</button>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="py-5">
-        <div class="container py-5">
-            <h2 class="section-title text-center mb-5">Featured <span class="text-accent">Projects</span></h2>
-            <div class="row g-4">
-                <!-- Project 1 -->
-                <div class="col-md-6 col-lg-4 slide-up">
-                    <div class="card project-card h-100 bg-dark text-white border-0 shadow">
-                        <img src="https://via.placeholder.com/600x400" class="card-img-top" alt="LMS">
-                        <div class="card-body d-flex flex-column p-4">
-                            <h4 class="card-title fw-bold">LMS</h4>
-                            <p class="text-accent small mb-2">Softroniics Learning Management System</p>
-                            <p class="card-text mb-4 flex-grow-1">A comprehensive Learning Management System designed to
-                                streamline educational content delivery, student tracking, and course management.</p>
-                            <div class="d-flex flex-wrap gap-2 mb-4">
-                                <span class="badge bg-secondary">Flutter</span>
-                                <span class="badge bg-secondary">Firebase</span>
-                                <span class="badge bg-secondary">Dart</span>
-                            </div>
-                            <div class="d-flex gap-2 mt-auto">
-                                <a href="#" class="btn btn-outline-light btn-sm flex-grow-1"><i
-                                        class="fab fa-github me-2"></i>GitHub</a>
-                                <a href="#" class="btn btn-accent btn-sm flex-grow-1"><i
-                                        class="fas fa-external-link-alt me-2"></i>Live Demo</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Project 2 -->
-                <div class="col-md-6 col-lg-4 slide-up" style="animation-delay: 0.1s;">
-                    <div class="card project-card h-100 bg-dark text-white border-0 shadow">
-                        <img src="https://via.placeholder.com/600x400" class="card-img-top" alt="AutoResq">
-                        <div class="card-body d-flex flex-column p-4">
-                            <h4 class="card-title fw-bold">AutoResq</h4>
-                            <p class="text-accent small mb-2">Mechanic Assistance App</p>
-                            <p class="card-text mb-4 flex-grow-1">An on-demand mechanic assistance application
-                                connecting stranded drivers with nearby verified mechanics in real-time.</p>
-                            <div class="d-flex flex-wrap gap-2 mb-4">
-                                <span class="badge bg-secondary">Flutter</span>
-                                <span class="badge bg-secondary">Node.js</span>
-                                <span class="badge bg-secondary">Google Maps API</span>
-                            </div>
-                            <div class="d-flex gap-2 mt-auto">
-                                <a href="#" class="btn btn-outline-light btn-sm flex-grow-1"><i
-                                        class="fab fa-github me-2"></i>GitHub</a>
-                                <a href="#" class="btn btn-accent btn-sm flex-grow-1"><i
-                                        class="fas fa-external-link-alt me-2"></i>Live Demo</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Project 3 -->
-                <div class="col-md-6 col-lg-4 slide-up" style="animation-delay: 0.2s;">
-                    <div class="card project-card h-100 bg-dark text-white border-0 shadow">
-                        <img src="https://via.placeholder.com/600x400" class="card-img-top" alt="Blessing">
-                        <div class="card-body d-flex flex-column p-4">
-                            <h4 class="card-title fw-bold">Blessing</h4>
-                            <p class="text-accent small mb-2">Islamic Tracker</p>
-                            <p class="card-text mb-4 flex-grow-1">A productivity app tailored for tracking daily
-                                prayers, reading Quran, and building consistent habits based on Islamic teachings.</p>
-                            <div class="d-flex flex-wrap gap-2 mb-4">
-                                <span class="badge bg-secondary">Flutter</span>
-                                <span class="badge bg-secondary">SQLite</span>
-                                <span class="badge bg-secondary">UI/UX</span>
-                            </div>
-                            <div class="d-flex gap-2 mt-auto">
-                                <a href="#" class="btn btn-outline-light btn-sm flex-grow-1"><i
-                                        class="fab fa-github me-2"></i>GitHub</a>
-                                <a href="#" class="btn btn-accent btn-sm flex-grow-1"><i
-                                        class="fas fa-external-link-alt me-2"></i>Live Demo</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="book-detail-right">
+                <svg class="book-poster-svg" viewBox="0 0 540 680" aria-label="Project cover poster">
+                    <defs>
+                        <filter id="bookInk" x="-25%" y="-25%" width="150%" height="150%">
+                            <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="3" seed="7"
+                                result="noise" />
+                            <feDisplacementMap in="SourceGraphic" in2="noise" scale="120" xChannelSelector="R"
+                                yChannelSelector="G" />
+                        </filter>
+                        <clipPath id="bookPosterClip">
+                            <rect x="0" y="0" width="540" height="680" />
+                        </clipPath>
+                        <mask id="bookInkMask">
+                            <rect x="0" y="0" width="540" height="680" fill="#000" />
+                            <g filter="url(#bookInk)" id="bookInkGroup" fill="#fff">
+                                <circle cx="170" cy="240" r="0" />
+                                <circle cx="390" cy="450" r="0" />
+                                <circle cx="280" cy="95" r="0" />
+                                <circle cx="105" cy="570" r="0" />
+                                <circle cx="445" cy="180" r="0" />
+                                <circle cx="300" cy="640" r="0" />
+                                <circle cx="260" cy="350" r="0" />
+                            </g>
+                        </mask>
+                    </defs>
+                    <g id="bdPosterArt" clip-path="url(#bookPosterClip)" mask="url(#bookInkMask)"></g>
+                </svg>
             </div>
         </div>
-    </section>
+    </aside>
 
-    <!-- Education Section -->
-    <section id="education" class="py-5 bg-darker">
-        <div class="container py-5">
-            <h2 class="section-title text-center mb-5">My <span class="text-accent">Education</span></h2>
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <div class="timeline">
-                        <!-- Education Item 1 -->
-                        <div class="timeline-item p-4 rounded-4 shadow bg-dark mb-4 fade-in">
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                <h4 class="fw-bold mb-0">Bachelor of Computer Applications</h4>
-                                <span class="badge bg-accent text-white">2020 - 2023</span>
-                            </div>
-                            <h6 class="text-accent mb-3">University Name</h6>
-                            <p class="mb-0 text-secondary">Graduated with honors. Coursework included Software
-                                Engineering, Data Structures, Mobile App Development, and Database Management Systems.
-                            </p>
-                        </div>
-                        <!-- Education Item 2 -->
-                        <div class="timeline-item p-4 rounded-4 shadow bg-dark mb-4 fade-in">
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                <h4 class="fw-bold mb-0">Higher Secondary Education</h4>
-                                <span class="badge bg-accent text-white">2018 - 2020</span>
-                            </div>
-                            <h6 class="text-accent mb-3">School Name</h6>
-                            <p class="mb-0 text-secondary">Focused on Computer Science and Mathematics, building a
-                                strong foundation in programming logic and analytical thinking.</p>
-                        </div>
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+    </script>
+
+    <script type="module">
+        import * as THREE from "three";
+        import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+        import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+        const BEE_GLB = "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261017_132918_e8364d8f-7df2-4788-a725-dec28ec19af8.glb";
+        const WING_TEX = "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261017_132814_3a56ac14-47d8-4e49-a163-94234dea5639.png";
+
+        // 5a. DOM scroll effects
+        const sections = [...document.querySelectorAll("main > section")];
+        const io = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("in");
+                }
+            }
+        }, { threshold: 0.15 });
+        sections.forEach((sec) => io.observe(sec));
+
+        const parallaxEls = [...document.querySelectorAll("[data-speed]")];
+
+        function onScroll() {
+            const h = window.innerHeight || 1;
+            const isCompact = window.innerWidth <= 760 || h <= 560;
+            const pScale = isCompact ? 0.35 : 1;
+            for (const el of parallaxEls) {
+                const sec = el.closest("section");
+                if (!sec) continue;
+                const sh = sec.offsetHeight || h;
+                const p = -sec.getBoundingClientRect().top / sh;
+                const speed = (parseFloat(el.dataset.speed) || 0) * pScale;
+                const rot = (parseFloat(el.dataset.rot) || 0) * pScale;
+                el.style.transform = `translate3d(0, ${p * speed * h}px, 0) rotate(${p * rot}deg)`;
+            }
+
+            const checkY = h * 0.06;
+            let isDark = false;
+            for (const sec of sections) {
+                const rect = sec.getBoundingClientRect();
+                if (rect.top <= checkY && rect.bottom >= checkY) {
+                    isDark = sec.dataset.theme === "dark";
+                    break;
+                }
+            }
+            document.body.classList.toggle("on-dark", isDark);
+        }
+
+        const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let scrollTargetY = window.scrollY;
+        let scrollCurrentY = window.scrollY;
+        let isWheelScrolling = false;
+        let isReturningToTop = false;
+        let returnStartP = 1;
+
+        function getMaxScroll() {
+            return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        }
+
+        function cancelAutoScroll() {
+            isReturningToTop = false;
+            isWheelScrolling = false;
+        }
+
+        const logoBtn = document.querySelector(".logo");
+        if (logoBtn) {
+            logoBtn.addEventListener("click", (e) => {
+                e.preventDefault();
+                if (typeof tapTarget !== "undefined") tapTarget = null;
+                if (typeof isDraggingBee !== "undefined") isDraggingBee = false;
+                if (window.scrollY < 4) {
+                    cancelAutoScroll();
+                    return;
+                }
+                if (prefersReducedMotion) {
+                    window.scrollTo(0, 0);
+                    return;
+                }
+                scrollCurrentY = window.scrollY;
+                scrollTargetY = 0;
+                returnStartP = Math.max(0.3, getScrollProgress());
+                isReturningToTop = true;
+                isWheelScrolling = true;
+            });
+        }
+
+        window.addEventListener("touchstart", () => {
+            if (isReturningToTop) cancelAutoScroll();
+        }, { passive: true });
+
+        window.addEventListener("keydown", (e) => {
+            if (isShelfOpen) return;
+            if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) {
+                cancelAutoScroll();
+            }
+        });
+
+        window.addEventListener("pointerdown", (e) => {
+            if (isShelfOpen) return;
+            if (e.clientX >= document.documentElement.clientWidth - 20) {
+                cancelAutoScroll();
+            }
+        }, { passive: true });
+
+        document.querySelectorAll('a[href="#"]').forEach((link) => {
+            link.addEventListener("click", (e) => e.preventDefault());
+        });
+
+        if (!isCoarsePointer && !prefersReducedMotion) {
+            window.addEventListener("wheel", (e) => {
+                if (document.body.classList.contains("modal-open") || isShelfOpen) return;
+                if (e.ctrlKey) return;
+                e.preventDefault();
+                isReturningToTop = false;
+                if (!isWheelScrolling) {
+                    scrollCurrentY = window.scrollY;
+                    scrollTargetY = window.scrollY;
+                    isWheelScrolling = true;
+                }
+                const delta = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
+                scrollTargetY = Math.max(0, Math.min(getMaxScroll(), scrollTargetY + delta));
+                if (typeof tapTarget !== "undefined" && tapTarget) tapTarget = null;
+            }, { passive: false });
+
+            document.querySelectorAll('a[href^="#"]:not([data-open-resume]):not(.logo)').forEach((link) => {
+                link.addEventListener("click", (e) => {
+                    const id = link.getAttribute("href");
+                    if (!id || id === "#") return;
+                    const dest = document.querySelector(id);
+                    if (!dest) return;
+                    e.preventDefault();
+                    isReturningToTop = false;
+                    scrollCurrentY = window.scrollY;
+                    scrollTargetY = Math.max(0, Math.min(getMaxScroll(), dest.offsetTop));
+                    isWheelScrolling = true;
+                    if (typeof tapTarget !== "undefined" && tapTarget) tapTarget = null;
+                });
+            });
+        }
+
+        let scrollTicking = false;
+        function requestScrollUpdate() {
+            if (!isWheelScrolling) {
+                scrollCurrentY = window.scrollY;
+                scrollTargetY = window.scrollY;
+            }
+            if (!scrollTicking) {
+                scrollTicking = true;
+                requestAnimationFrame(() => {
+                    onScroll();
+                    scrollTicking = false;
+                });
+            }
+        }
+
+        window.addEventListener("scroll", requestScrollUpdate, { passive: true });
+        window.addEventListener("resize", requestScrollUpdate, { passive: true });
+        onScroll();
+
+        // 5b. Loader
+        const loaderEl = document.getElementById("loader");
+        const canvas = document.getElementById("bee");
+
+        function finishLoader() {
+            loaderEl.classList.add("done");
+            document.body.classList.add("loaded");
+        }
+
+        setTimeout(finishLoader, 2500);
+
+        // 5c. three.js scene
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.22;
+
+        const scene = new THREE.Scene();
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+        const camera = new THREE.PerspectiveCamera(30, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 0, 10);
+
+        function resize() {
+            renderer.setSize(window.innerWidth, window.innerHeight, false);
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+        }
+        window.addEventListener("resize", resize);
+        resize();
+
+        const hemiLight = new THREE.HemisphereLight(0xf6f2ff, 0x7a62c9, 1.45);
+        scene.add(hemiLight);
+
+        const keyLight = new THREE.DirectionalLight(0xfff4df, 2.9);
+        keyLight.position.set(3, 5, 6);
+        scene.add(keyLight);
+
+        const rimLight = new THREE.DirectionalLight(0xd4c8ff, 2.4);
+        rimLight.position.set(-5, 2, -4);
+        scene.add(rimLight);
+
+        const bounceLight = new THREE.PointLight(0xa78bfa, 1.6, 14);
+        bounceLight.position.set(0, -3.5, 2.5);
+        scene.add(bounceLight);
+
+        const flight = new THREE.Group();
+        const beeRoot = new THREE.Group();
+        flight.add(beeRoot);
+        scene.add(flight);
+
+        // 5e. Procedural wings
+        const wingCanvas = document.createElement("canvas");
+        wingCanvas.width = 1024;
+        wingCanvas.height = 576;
+        const wingCtx = wingCanvas.getContext("2d");
+        const wingTexture = new THREE.CanvasTexture(wingCanvas);
+        wingTexture.colorSpace = THREE.SRGBColorSpace;
+
+        const wingImg = new Image();
+        wingImg.crossOrigin = "anonymous";
+        wingImg.onload = () => {
+            wingCtx.clearRect(0, 0, 1024, 576);
+            wingCtx.drawImage(wingImg, 0, 0, 1024, 576);
+            const imgData = wingCtx.getImageData(0, 0, 1024, 576);
+            const d = imgData.data;
+            for (let i = 0; i < d.length; i += 4) {
+                const r = d[i];
+                const g = d[i + 1];
+                const b = d[i + 2];
+                const l = (r * 0.3 + g * 0.59 + b * 0.11) / 255;
+                const alpha = Math.max(0, Math.min(1, (l - 0.035) * 4.2)) * 255;
+                d[i] = Math.min(255, r * 1.5 + 30);
+                d[i + 1] = Math.min(255, g * 1.5 + 30);
+                d[i + 2] = Math.min(255, b * 1.5 + 40);
+                d[i + 3] = alpha;
+            }
+            wingCtx.putImageData(imgData, 0, 0);
+            wingTexture.needsUpdate = true;
+        };
+        wingImg.src = WING_TEX;
+
+        function createWingGeometry(span) {
+            const geom = new THREE.PlaneGeometry(span, (span * 9) / 16);
+            geom.translate(span / 2 - span * 0.03, 0, 0);
+            geom.rotateX(-Math.PI / 2);
+            geom.rotateY(-Math.PI / 2);
+            return geom;
+        }
+
+        function createWingMaterial(opacity) {
+            return new THREE.MeshPhysicalMaterial({
+                map: wingTexture,
+                transparent: true,
+                opacity,
+                side: THREE.DoubleSide,
+                depthWrite: false,
+                color: 0xffffff,
+                roughness: 0.16,
+                metalness: 0.08,
+                iridescence: 0.85,
+                iridescenceIOR: 1.35,
+                envMapIntensity: 1.35,
+                blending: THREE.NormalBlending
+            });
+        }
+
+        const flapGroups = [];
+
+        function buildWingSide(anchor, mirrorZ) {
+            const sideGroup = new THREE.Group();
+            sideGroup.position.copy(anchor);
+            if (mirrorZ) {
+                sideGroup.scale.z = -1;
+            }
+
+            const wings = [
+                { span: 0.72, sweep: -0.42, phase: 0, lift: 0.02 },
+                { span: 0.52, sweep: -0.95, phase: -0.5, lift: -0.01 }
+            ];
+
+            const copies = [
+                { offset: 0, opacity: 0.95 },
+                { offset: 0.55, opacity: 0.28 },
+                { offset: -0.55, opacity: 0.28 }
+            ];
+
+            for (const w of wings) {
+                const sweepGroup = new THREE.Group();
+                sweepGroup.rotation.y = w.sweep;
+                sweepGroup.position.y = w.lift;
+                const geom = createWingGeometry(w.span);
+
+                for (const c of copies) {
+                    const flap = new THREE.Group();
+                    const mesh = new THREE.Mesh(geom, createWingMaterial(c.opacity));
+                    mesh.frustumCulled = false;
+                    flap.add(mesh);
+                    sweepGroup.add(flap);
+                    flapGroups.push({ group: flap, phase: w.phase + c.offset });
+                }
+
+                sideGroup.add(sweepGroup);
+            }
+
+            beeRoot.add(sideGroup);
+        }
+
+        // 5d. Model load and normalisation
+        let glbLoaded = false;
+        let beeMixer = null;
+        const limbNodes = [];
+        const gltfLoader = new GLTFLoader();
+
+        gltfLoader.load(
+            BEE_GLB,
+            (gltf) => {
+                const model = gltf.scene;
+                model.traverse((obj) => {
+                    if (obj.isMesh) {
+                        obj.frustumCulled = false;
+                        if (obj.material) {
+                            const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+                            for (const m of mats) {
+                                if ("envMapIntensity" in m) m.envMapIntensity = 0.92;
+                            }
+                        }
+                    }
+                    const name = (obj.name || "").toLowerCase();
+                    if (obj !== model && (obj.isBone || /leg|hand|arm|foot|limb|femur|tibia|tars|antenna|head|abdomen/.test(name))) {
+                        const kind = /antenna/.test(name)
+                            ? "antenna"
+                            : /head/.test(name)
+                                ? "head"
+                                : /abdomen/.test(name)
+                                    ? "abdomen"
+                                    : "limb";
+                        limbNodes.push({
+                            node: obj,
+                            rx: obj.rotation.x,
+                            ry: obj.rotation.y,
+                            rz: obj.rotation.z,
+                            phase: limbNodes.length * 1.15,
+                            kind
+                        });
+                    }
+                });
+
+                if (gltf.animations && gltf.animations.length > 0) {
+                    beeMixer = new THREE.AnimationMixer(model);
+                    for (const clip of gltf.animations) {
+                        beeMixer.clipAction(clip).play();
+                    }
+                }
+
+                const holder = new THREE.Group();
+                holder.add(model);
+                model.rotation.set(0, Math.PI / 2, 0);
+
+                const box = new THREE.Box3().setFromObject(holder);
+                const size = new THREE.Vector3();
+                box.getSize(size);
+                const maxDim = Math.max(size.x, size.y, size.z) || 1;
+                model.scale.multiplyScalar(1 / maxDim);
+
+                box.setFromObject(holder);
+                const center = new THREE.Vector3();
+                box.getCenter(center);
+                model.position.sub(center);
+
+                box.setFromObject(holder);
+                beeRoot.add(holder);
+
+                const anchor = new THREE.Vector3(
+                    box.min.x + (box.max.x - box.min.x) * 0.66,
+                    box.max.y * 0.86,
+                    (box.max.z - box.min.z) * 0.05
+                );
+
+                buildWingSide(anchor, false);
+                buildWingSide(anchor, true);
+
+                glbLoaded = true;
+                finishLoader();
+                canvas.classList.add("ready");
+            },
+            undefined,
+            () => {
+                finishLoader();
+            }
+        );
+
+        // 5f. Scroll-driven flight path + popup perch keyframe
+        const DESKTOP_KEYS = [
+            { x: -0.03, y: -0.08, s: 1.00, yaw: 150, pitch: 6, roll: -4 },
+            { x: -0.30, y: 0.02, s: 1.00, yaw: 125, pitch: 10, roll: 6 },
+            { x: 0.22, y: 0.06, s: 1.00, yaw: 45, pitch: -4, roll: -6 },
+            { x: -0.22, y: 0.06, s: 0.96, yaw: 160, pitch: 8, roll: 4 },
+            { x: 0.24, y: 0.04, s: 0.96, yaw: 45, pitch: -4, roll: -6 },
+            { x: -0.24, y: 0.04, s: 0.96, yaw: 155, pitch: 8, roll: 4 },
+            { x: 0.02, y: -0.04, s: 0.92, yaw: 105, pitch: 4, roll: 0 }
+        ];
+
+        const MOBILE_KEYS = [
+            { x: 0.04, y: 0.04, s: 0.68, yaw: 145, pitch: 6, roll: -4 },
+            { x: -0.18, y: 0.28, s: 0.64, yaw: 125, pitch: 8, roll: 5 },
+            { x: -0.14, y: -0.34, s: 0.62, yaw: 45, pitch: -4, roll: -6 },
+            { x: 0.20, y: 0.28, s: 0.64, yaw: 155, pitch: 6, roll: 4 },
+            { x: -0.14, y: -0.34, s: 0.62, yaw: 45, pitch: -4, roll: -6 },
+            { x: 0.20, y: 0.28, s: 0.64, yaw: 155, pitch: 6, roll: 4 },
+            { x: 0.02, y: 0.08, s: 0.64, yaw: 105, pitch: 4, roll: 0 }
+        ];
+
+        const MODAL_PERCH_DESKTOP = { x: 0.41, y: 0.36, s: 0.62, yaw: 145, pitch: 8, roll: -4, moving: 0 };
+        const MODAL_PERCH_MOBILE = { x: 0.34, y: 0.43, s: 0.46, yaw: 145, pitch: 8, roll: -4, moving: 0 };
+
+        const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+        const lerp = (a, b, t) => a + (b - a) * t;
+        const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+        const lerpAngle = (a, b, t) => {
+            const d = ((b - a + 540) % 360) - 180;
+            return a + d * t;
+        };
+
+        let isModalOpen = false;
+        let isShelfOpen = false;
+        let isBookDetailOpen = false;
+        let tapTarget = null;
+        let mousePresent = false;
+        let isDraggingBee = false;
+        let dragPointerId = null;
+        const dragTarget = { x: 0, y: 0, yaw: 105 };
+
+        const resumeCard = document.querySelector(".resume-modal__card");
+
+        function isCompactViewport() {
+            return window.innerWidth <= 760 || window.innerHeight <= 560;
+        }
+
+        function getModalPerch() {
+            if (window.innerWidth < 1024 || window.innerHeight <= 560 || !resumeCard) {
+                return MODAL_PERCH_MOBILE;
+            }
+            const rect = resumeCard.getBoundingClientRect();
+            const px = clamp(((rect.right + 64) / window.innerWidth) * 2 - 1, 0.52, 0.88);
+            const py = clamp(1 - ((rect.top + 90) / window.innerHeight) * 2, 0.15, 0.65);
+            return { x: px, y: py, s: 0.50, yaw: 148, pitch: 8, roll: -4, moving: 0 };
+        }
+
+        const tmpVec = new THREE.Vector3();
+
+        function isNearBee(clientX, clientY) {
+            if (!glbLoaded) return false;
+            tmpVec.copy(flight.position).project(camera);
+            const beeX = ((tmpVec.x + 1) / 2) * window.innerWidth;
+            const beeY = ((1 - tmpVec.y) / 2) * window.innerHeight;
+            const hitRadius = Math.max(68, window.innerHeight * 0.15 * cur.s);
+            return Math.hypot(clientX - beeX, clientY - beeY) <= hitRadius;
+        }
+
+        function targetAt(p, nowMs = performance.now()) {
+            const compact = isCompactViewport();
+            if (isDraggingBee) {
+                return {
+                    x: dragTarget.x,
+                    y: dragTarget.y,
+                    s: compact ? 0.78 : (isModalOpen ? 0.56 : 0.96),
+                    yaw: dragTarget.yaw,
+                    pitch: 6,
+                    roll: 0,
+                    moving: 0.65
+                };
+            }
+            if (isShelfOpen) {
+                if (isBookDetailOpen) {
+                    return window.innerWidth >= 1024
+                        ? { x: 0.42, y: 0.36, s: 0.46, yaw: 148, pitch: 6, roll: -4, moving: 0 }
+                        : { x: 0.36, y: 0.44, s: 0.34, yaw: 148, pitch: 6, roll: -4, moving: 0 };
+                }
+                return compact
+                    ? { x: 0.28, y: 0.40, s: 0.38, yaw: 142, pitch: 4, roll: -4, moving: 0 }
+                    : { x: 0.34, y: 0.36, s: 0.50, yaw: 142, pitch: 4, roll: -4, moving: 0 };
+            }
+            if (isModalOpen) {
+                return getModalPerch();
+            }
+            if (tapTarget) {
+                if (nowMs < tapTarget.expiresAt) {
+                    const dist = Math.hypot(tapTarget.x - cur.x, tapTarget.y - cur.y);
+                    return {
+                        x: tapTarget.x,
+                        y: tapTarget.y,
+                        s: compact ? 0.74 : 0.94,
+                        yaw: tapTarget.yaw,
+                        pitch: 4,
+                        roll: 0,
+                        moving: clamp(dist * 2.2, 0, 1)
+                    };
+                }
+                tapTarget = null;
+            }
+            const K = compact ? MOBILE_KEYS : DESKTOP_KEYS;
+            if (!Number.isFinite(p)) p = 0;
+            p = clamp(p, 0, K.length - 1);
+            const i = Math.min(K.length - 2, Math.floor(p));
+            const f = p - i;
+            const t = ease(clamp((f - 0.12) / 0.76, 0, 1));
+            const a = K[i];
+            const b = K[i + 1];
+            const moving = Math.sin(t * Math.PI);
+            if (isReturningToTop) {
+                const upProgress = clamp(p / Math.max(returnStartP, 0.3), 0, 1);
+                const upArc = Math.sin(upProgress * Math.PI);
+                return {
+                    x: lerp(K[0].x, lerp(a.x, b.x, t), upProgress),
+                    y: lerp(K[0].y, lerp(a.y, b.y, t), upProgress) + upArc * 0.28,
+                    s: lerp(K[0].s, lerp(a.s, b.s, t), upProgress) * (1 + upArc * 0.08),
+                    yaw: lerpAngle(K[0].yaw, lerpAngle(a.yaw, b.yaw, t), upProgress),
+                    pitch: lerp(K[0].pitch, lerp(a.pitch, b.pitch, t), upProgress) + upArc * 12,
+                    roll: lerp(K[0].roll, lerp(a.roll, b.roll, t), upProgress),
+                    moving: Math.max(moving, upArc * 0.85)
+                };
+            }
+            const dive = moving * -0.14;
+
+            return {
+                x: lerp(a.x, b.x, t),
+                y: lerp(a.y, b.y, t) + dive,
+                s: lerp(a.s, b.s, t) * (1 + moving * 0.12),
+                yaw: lerpAngle(a.yaw, b.yaw, t),
+                pitch: lerp(a.pitch, b.pitch, t),
+                roll: lerp(a.roll, b.roll, t),
+                moving
+            };
+        }
+
+        // 5g. Animation loop
+        function getScrollProgress() {
+            const y = window.scrollY;
+            if (sections.length < 2) return y / (window.innerHeight || 1);
+            for (let i = 0; i < sections.length - 1; i++) {
+                const start = sections[i].offsetTop;
+                const end = sections[i + 1].offsetTop;
+                if (y <= end || i === sections.length - 2) {
+                    const span = Math.max(1, end - start);
+                    return clamp(i + (y - start) / span, 0, sections.length - 1);
+                }
+            }
+            return sections.length - 1;
+        }
+
+        const rawInitP = getScrollProgress();
+        const cur = { x: -0.03, y: -0.08, s: 1.0, yaw: 150, pitch: 6, roll: -4, moving: 0 };
+        Object.assign(cur, targetAt(rawInitP));
+        const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
+
+        window.addEventListener("pointermove", (e) => {
+            if (isShelfOpen) return;
+            mousePresent = true;
+            mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+
+            if (isDraggingBee && e.pointerId === dragPointerId) {
+                const nx = clamp(mouse.x, -0.88, 0.88);
+                const ny = clamp(mouse.y, -0.85, 0.85);
+                const dx = nx - dragTarget.x;
+                if (Math.abs(dx) > 0.008) {
+                    dragTarget.yaw = dx > 0 ? 35 : 145;
+                }
+                dragTarget.x = nx;
+                dragTarget.y = ny;
+            } else if (!isDraggingBee) {
+                const overInteractive = e.target.closest("a, button, input, textarea");
+                document.body.style.cursor = !overInteractive && isNearBee(e.clientX, e.clientY) ? "grab" : "";
+            }
+        }, { passive: true });
+
+        function clearMouse() {
+            mousePresent = false;
+            mouse.x = 0;
+            mouse.y = 0;
+            if (!isDraggingBee) {
+                document.body.style.cursor = "";
+            }
+        }
+
+        document.addEventListener("pointerleave", clearMouse);
+        document.addEventListener("mouseout", (e) => {
+            if (!e.relatedTarget && !e.toElement) clearMouse();
+        });
+        window.addEventListener("blur", clearMouse);
+
+        window.addEventListener("pointerdown", (e) => {
+            if (isShelfOpen) return;
+            if (e.target.closest("a, button, input, textarea")) return;
+
+            if (isNearBee(e.clientX, e.clientY)) {
+                isDraggingBee = true;
+                dragPointerId = e.pointerId;
+                dragTarget.x = clamp((e.clientX / window.innerWidth) * 2 - 1, -0.88, 0.88);
+                dragTarget.y = clamp(-((e.clientY / window.innerHeight) * 2 - 1), -0.85, 0.85);
+                dragTarget.yaw = cur.yaw;
+                tapTarget = null;
+                document.body.style.cursor = "grabbing";
+                document.body.style.userSelect = "none";
+                return;
+            }
+
+            if (isModalOpen) return;
+            const tx = clamp((e.clientX / window.innerWidth) * 2 - 1, -0.82, 0.82);
+            const ty = clamp(-((e.clientY / window.innerHeight) * 2 - 1), -0.78, 0.78);
+            const dx = tx - cur.x;
+            const yaw = dx > 0.05 ? 35 : dx < -0.05 ? 145 : 95;
+            tapTarget = {
+                x: tx,
+                y: ty,
+                yaw,
+                expiresAt: performance.now() + 3400
+            };
+        }, { passive: true });
+
+        function endBeeDrag(e) {
+            if (!isDraggingBee || (e && e.pointerId !== undefined && e.pointerId !== dragPointerId)) return;
+            isDraggingBee = false;
+            dragPointerId = null;
+            document.body.style.cursor = "";
+            document.body.style.userSelect = "";
+            if (!isModalOpen) {
+                tapTarget = {
+                    x: dragTarget.x,
+                    y: dragTarget.y,
+                    yaw: dragTarget.yaw,
+                    expiresAt: performance.now() + 3600
+                };
+            }
+        }
+
+        window.addEventListener("pointerup", endBeeDrag, { passive: true });
+        window.addEventListener("pointercancel", endBeeDrag, { passive: true });
+        window.addEventListener("touchmove", (e) => {
+            if (isDraggingBee) e.preventDefault();
+        }, { passive: false });
+
+        window.addEventListener("scroll", () => {
+            if (tapTarget) tapTarget = null;
+        }, { passive: true });
+
+        const clock = new THREE.Clock();
+        const DEG = Math.PI / 180;
+        const vel = { x: 0, y: 0, yaw: 0 };
+        let wingPhase = 0;
+        let lookBlend = 0;
+        let smoothScrollP = rawInitP;
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            const dt = Math.min(clock.getDelta(), 0.05) || 0.016;
+            const t = clock.elapsedTime;
+            const nowMs = performance.now();
+
+            if (isWheelScrolling && !isModalOpen) {
+                const diff = scrollTargetY - scrollCurrentY;
+                const scrollRate = isReturningToTop ? 1.65 : 8.5;
+                if (Math.abs(diff) > 0.35) {
+                    scrollCurrentY = lerp(scrollCurrentY, scrollTargetY, 1 - Math.exp(-dt * scrollRate));
+                    window.scrollTo(0, scrollCurrentY);
+                    onScroll();
+                } else {
+                    scrollCurrentY = scrollTargetY;
+                    window.scrollTo(0, scrollTargetY);
+                    onScroll();
+                    isWheelScrolling = false;
+                }
+            }
+
+            const rawP = getScrollProgress();
+            smoothScrollP = lerp(smoothScrollP, rawP, 1 - Math.exp(-dt * (isReturningToTop ? 2.6 : 9)));
+            if (isReturningToTop && !isWheelScrolling && smoothScrollP < 0.03) {
+                isReturningToTop = false;
+            }
+            const target = targetAt(smoothScrollP, nowMs);
+
+            const prevX = cur.x;
+            const prevY = cur.y;
+            const prevYaw = cur.yaw;
+
+            const k = 1 - Math.exp(-dt * (isDraggingBee ? 14 : isReturningToTop ? 1.8 : tapTarget ? 4.4 : 3.4));
+            const ky = 1 - Math.exp(-dt * (isDraggingBee ? 8 : isReturningToTop ? 1.8 : tapTarget ? 3.8 : 2.8));
+
+            cur.x = lerp(cur.x, target.x, k);
+            cur.y = lerp(cur.y, target.y, k);
+            cur.s = lerp(cur.s, target.s, k);
+            cur.pitch = lerp(cur.pitch, target.pitch, k);
+            cur.roll = lerp(cur.roll, target.roll, k);
+            cur.yaw = lerpAngle(cur.yaw, target.yaw, ky);
+            cur.moving = lerp(cur.moving, target.moving || 0, 1 - Math.exp(-dt * 6));
+
+            // Smooth velocity & angular turn rate to prevent frame-to-frame jitter
+            const kv = 1 - Math.exp(-dt * 10);
+            vel.x = lerp(vel.x, (cur.x - prevX) / dt, kv);
+            vel.y = lerp(vel.y, (cur.y - prevY) / dt, kv);
+            const dYaw = ((cur.yaw - prevYaw + 540) % 360) - 180;
+            vel.yaw = lerp(vel.yaw, dYaw / dt, kv);
+
+            const km = 1 - Math.exp(-dt * 2.5);
+            mouse.sx = lerp(mouse.sx, mouse.x, km);
+            mouse.sy = lerp(mouse.sy, mouse.y, km);
+
+            // Smoothly blend look-around scanning when perched at a tapped spot or when the mouse is gone
+            const shouldLookAround = (Boolean(tapTarget) || !mousePresent) && !isDraggingBee;
+            lookBlend = lerp(lookBlend, shouldLookAround ? 1 : 0, 1 - Math.exp(-dt * 3));
+            const lookYaw = lookBlend * (Math.sin(t * 1.9) * 24 + Math.sin(t * 0.85) * 10);
+            const lookPitch = lookBlend * (Math.sin(t * 1.4 + 0.7) * 5);
+
+            const halfH = Math.tan((camera.fov * DEG) / 2) * camera.position.z;
+            const halfW = halfH * camera.aspect;
+            const hover = Math.sin(t * 2.1) * 0.045 + Math.sin(t * 3.7) * 0.015;
+
+            flight.position.set(
+                cur.x * halfW + Math.sin(t * 1.3) * 0.04 + mouse.sx * 0.12,
+                cur.y * halfH + hover * halfH * 0.5 + mouse.sy * 0.08,
+                Math.sin(t * 0.9) * 0.18 + cur.moving * 0.42
+            );
+
+            const scaleVal = halfH * 2 * 0.30 * cur.s;
+            flight.scale.setScalar(scaleVal);
+            flight.rotation.set(0, -(cur.yaw + mouse.sx * 12 + lookYaw) * DEG, 0);
+
+            // Nose pitches down when diving (vel.y < 0), up when climbing (vel.y > 0), and banks into turns
+            const pitch = cur.pitch + clamp(vel.y * 18, -24, 24) + Math.sin(t * 2.1 + 1) * 3 + mouse.sy * 6 + lookPitch;
+            const bank = clamp(-vel.yaw * 0.14, -24, 24) + clamp(vel.x * 10, -14, 14);
+            const roll = cur.roll + bank + Math.sin(t * 1.7) * 4;
+            beeRoot.rotation.set(roll * DEG, 0, pitch * DEG, "YZX");
+
+            // Continuous phase integration so wingbeat frequency changes never cause phase jumps
+            const speedMag = clamp(Math.hypot(vel.x, vel.y) * 0.6, 0, 1);
+            const motionEnergy = Math.max(cur.moving, speedMag);
+            const freq = 2 * Math.PI * (17 + motionEnergy * 6);
+            wingPhase += dt * freq;
+            for (const item of flapGroups) {
+                const a = Math.sin(wingPhase + item.phase);
+                item.group.rotation.x = -0.25 + a * 0.95;
+                item.group.rotation.y = a * 0.18;
+            }
+
+            if (beeMixer) {
+                beeMixer.update(dt * (1 + cur.moving * 0.5));
+            } else if (limbNodes.length > 0) {
+                const flightFactor = cur.moving;
+                for (const item of limbNodes) {
+                    const wave = Math.sin(t * (3.2 + flightFactor * 2.4) + item.phase);
+                    if (item.kind === "limb") {
+                        item.node.rotation.x = item.rx + wave * 0.12 - flightFactor * 0.18;
+                        item.node.rotation.z = item.rz + Math.cos(t * 2.6 + item.phase) * 0.06;
+                    } else if (item.kind === "antenna") {
+                        item.node.rotation.x = item.rx + Math.sin(t * 5.2 + item.phase) * 0.09;
+                        item.node.rotation.y = item.ry + Math.cos(t * 3.8 + item.phase) * 0.07;
+                    } else if (item.kind === "head") {
+                        item.node.rotation.y = item.ry + mouse.sx * 0.18 + lookBlend * Math.sin(t * 1.9) * 0.22;
+                        item.node.rotation.x = item.rx - mouse.sy * 0.12;
+                    } else if (item.kind === "abdomen") {
+                        item.node.rotation.x = item.rx + Math.sin(t * 2.4) * 0.06;
+                    }
+                }
+            }
+
+            if (glbLoaded) {
+                renderer.render(scene, camera);
+            }
+        }
+
+        animate();
+
+        // 6. Resume modal interactions (elevates and perches the 3D bee beside the popup)
+        const resumeModal = document.getElementById("resumeModal");
+        const resumeClose = document.getElementById("resumeClose");
+        const resumeTabs = [...document.querySelectorAll(".resume-tab")];
+        const resumePanels = [...document.querySelectorAll(".resume-panel")];
+        let lastFocusedEl = null;
+
+        function switchResumeTab(name) {
+            for (const tab of resumeTabs) {
+                const active = tab.dataset.tab === name;
+                tab.classList.toggle("active", active);
+                tab.setAttribute("aria-selected", String(active));
+            }
+            for (const panel of resumePanels) {
+                panel.classList.toggle("active", panel.dataset.panel === name);
+            }
+        }
+
+        function openResumeModal(tabName = "overview") {
+            lastFocusedEl = document.activeElement;
+            cancelAutoScroll();
+            switchResumeTab(tabName);
+            isModalOpen = true;
+            document.body.classList.add("modal-open");
+            resumeModal.classList.add("open");
+            resumeModal.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+            resumeClose.focus();
+        }
+
+        function closeResumeModal() {
+            isModalOpen = false;
+            document.body.classList.remove("modal-open");
+            resumeModal.classList.remove("open");
+            resumeModal.setAttribute("aria-hidden", "true");
+            document.body.style.overflow = "";
+            if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+                lastFocusedEl.focus();
+                lastFocusedEl = null;
+            }
+        }
+
+        document.querySelectorAll("[data-open-resume]").forEach((trigger) => {
+            trigger.addEventListener("click", (e) => {
+                e.preventDefault();
+                openResumeModal(trigger.dataset.openResume || "overview");
+            });
+        });
+
+        resumeTabs.forEach((tab) => {
+            tab.addEventListener("click", () => switchResumeTab(tab.dataset.tab));
+        });
+
+        resumeClose.addEventListener("click", closeResumeModal);
+        resumeModal.addEventListener("click", (e) => {
+            if (e.target === resumeModal) closeResumeModal();
+        });
+        window.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && resumeModal.classList.contains("open")) {
+                closeResumeModal();
+            }
+        });
+
+        // 7. 3D Curved Rotating Project Books Shelf & Deep Detail Sheet
+        (() => {
+            const PROJECTS = [
+                {
+                    id: "blessing",
+                    title: "Blessing App",
+                    subtitle: "Islamic Lifestyle Companion Application",
+                    category: "Flagship Flutter App",
+                    stack: "Flutter · Location · Notifications · Clean Architecture",
+                    c1: "#141024",
+                    c2: "#3b2385",
+                    accent: "#f5c451",
+                    icon: `<circle cx="60" cy="60" r="36" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M72 34a26 26 0 1 0 0 52 20 20 0 1 1 0-52z" fill="currentColor" opacity="0.9"/><circle cx="78" cy="48" r="3.5" fill="currentColor"/>`,
+                    overview: "A comprehensive Islamic lifestyle companion engineered with clean architecture for scalability, accurate location-based prayer tracking, fasting monitoring, and structured Quran reading.",
+                    points: [
+                        "Implemented accurate prayer time tracking based on user location.",
+                        "Developed fasting tracker with reminders and progress monitoring.",
+                        "Integrated Quran reading module with structured navigation.",
+                        "Built prayer reminder notification system.",
+                        "Designed responsive and intuitive user interface.",
+                        "Implemented clean architecture for scalability and performance."
+                    ]
+                },
+                {
+                    id: "ncc",
+                    title: "NCC Management App",
+                    subtitle: "Cadet and Officer Communication System",
+                    category: "Flagship Flutter App",
+                    stack: "Flutter · Firebase Firestore · Role-Based Auth",
+                    c1: "#191528",
+                    c2: "#4b2fa6",
+                    accent: "#fde68a",
+                    icon: `<path d="M60 20 92 34v24c0 22-14 38-32 44C42 96 28 80 28 58V34l32-14z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="m46 58 10 10 18-20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,
+                    overview: "A role-based cadet management and communication platform connecting cadets and officers with real-time attendance tracking and Firebase Firestore synchronization.",
+                    points: [
+                        "Built cadet attendance tracking system.",
+                        "Developed officer-cadet communication modules.",
+                        "Integrated Firebase Firestore for real-time updates.",
+                        "Implemented secure role-based authentication system.",
+                        "Improved communication efficiency between cadets and officers."
+                    ]
+                },
+                {
+                    id: "expenxo",
+                    title: "Expenxo",
+                    subtitle: "Personal Expense Tracker Application",
+                    category: "Flagship Flutter App",
+                    stack: "Flutter · Hive · SQLite · Local Analytics",
+                    c1: "#261b08",
+                    c2: "#5b3b0e",
+                    accent: "#fbbf24",
+                    icon: `<rect x="24" y="62" width="14" height="30" rx="2" fill="currentColor" opacity="0.55"/><rect x="46" y="46" width="14" height="46" rx="2" fill="currentColor" opacity="0.8"/><rect x="68" y="30" width="14" height="62" rx="2" fill="currentColor"/><path d="M24 44 48 32l20 10 24-18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>`,
+                    overview: "An offline-first personal finance application built on Hive and SQLite for fast local storage, categorized expense tracking, daily/monthly reports, and financial insights.",
+                    points: [
+                        "Developed categorized expense tracking system.",
+                        "Built monthly and daily expense reports.",
+                        "Implemented Hive and SQLite for fast local storage.",
+                        "Created dashboard with financial insights."
+                    ]
+                },
+                {
+                    id: "chatifly",
+                    title: "Chatifly",
+                    subtitle: "Real-Time Chat Application",
+                    category: "Flagship Flutter App",
+                    stack: "Flutter · Firebase Auth · Firestore · FCM",
+                    c1: "#1d1438",
+                    c2: "#5b3bd1",
+                    accent: "#f5c451",
+                    icon: `<rect x="22" y="28" width="58" height="42" rx="10" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M36 70 28 84l18-14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="42" cy="49" r="3" fill="currentColor"/><circle cx="52" cy="49" r="3" fill="currentColor"/><circle cx="62" cy="49" r="3" fill="currentColor"/>`,
+                    overview: "A real-time messaging platform supporting one-to-one and group conversations powered by Firebase Authentication, Firestore, Cloud Messaging push notifications, and clean architecture.",
+                    points: [
+                        "Developed one-to-one and group chat functionality.",
+                        "Integrated Firebase Authentication and Firestore.",
+                        "Implemented push notifications using Firebase Cloud Messaging.",
+                        "Built scalable clean architecture."
+                    ]
+                },
+                {
+                    id: "autoresq",
+                    title: "AutoResQ",
+                    subtitle: "Emergency Assistance Application",
+                    category: "Flagship Flutter App",
+                    stack: "Flutter · Google Maps API · Live Location",
+                    c1: "#1c1310",
+                    c2: "#6b440c",
+                    accent: "#fcd34d",
+                    icon: `<path d="M60 20c-16 0-28 12-28 28 0 21 28 52 28 52s28-31 28-52c0-16-12-28-28-28z" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="60" cy="48" r="10" fill="currentColor"/>`,
+                    overview: "An emergency roadside assistance platform enabling rapid incident reporting, real-time Google Maps location tracking, nearby mechanic discovery, and live alert notifications.",
+                    points: [
+                        "Built emergency reporting system.",
+                        "Implemented live location tracking using Google Maps API.",
+                        "Developed mechanic locator system.",
+                        "Integrated real-time notifications."
+                    ]
+                },
+                {
+                    id: "musico",
+                    title: "Musico",
+                    subtitle: "Audio Player Utility",
+                    category: "Mini Project · Flutter",
+                    stack: "Flutter · Dart · Responsive UI",
+                    c1: "#16112b",
+                    c2: "#3e278c",
+                    accent: "#f5c451",
+                    icon: `<path d="M46 80V34l40-8v46" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="38" cy="80" r="10" fill="currentColor"/><circle cx="78" cy="72" r="10" fill="currentColor"/>`,
+                    overview: "A lightweight Flutter music player mini project focused on clean playback controls, playlist organization, and smooth responsive audio UI.",
+                    points: [
+                        "Listed under Mini Projects on resume.",
+                        "Built with Flutter and Dart focusing on clean UI components and modular state handling."
+                    ]
+                },
+                {
+                    id: "qrscanner",
+                    title: "QR Scanner",
+                    subtitle: "Instant Code Reader Utility",
+                    category: "Mini Project · Flutter",
+                    stack: "Flutter · Dart · Camera Utility",
+                    c1: "#14111f",
+                    c2: "#2f2454",
+                    accent: "#fde047",
+                    icon: `<path d="M26 42V26h16M78 26h16v16M94 78v16H78M42 94H26V78" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="44" y="44" width="32" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/>`,
+                    overview: "A focused QR code scanning mini application crafted in Flutter for quick code detection and clean result presentation.",
+                    points: [
+                        "Listed under Mini Projects on resume.",
+                        "Designed for fast, intuitive scanning workflows with responsive mobile layout."
+                    ]
+                },
+                {
+                    id: "translator",
+                    title: "Language Translator",
+                    subtitle: "Multi-Language Translation Utility",
+                    category: "Mini Project · Flutter",
+                    stack: "Flutter · Dart · API Integration",
+                    c1: "#181330",
+                    c2: "#492da8",
+                    accent: "#fde68a",
+                    icon: `<circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" stroke-width="2.4"/><ellipse cx="60" cy="60" rx="16" ry="34" fill="none" stroke="currentColor" stroke-width="2"/><path d="M26 60h68M32 44h56M32 76h56" fill="none" stroke="currentColor" stroke-width="2"/>`,
+                    overview: "A Flutter language translation mini app built to practice clean text input/output flows and multi-language translation handling.",
+                    points: [
+                        "Listed under Mini Projects on resume.",
+                        "Focused on clean text exchange UI and modular Flutter architecture."
+                    ]
+                },
+                {
+                    id: "weather",
+                    title: "Weather App",
+                    subtitle: "Forecast & Conditions Utility",
+                    category: "Mini Project · Flutter",
+                    stack: "Flutter · REST API · JSON Parsing",
+                    c1: "#1d160b",
+                    c2: "#573a0d",
+                    accent: "#f5c451",
+                    icon: `<circle cx="48" cy="48" r="14" fill="currentColor" opacity="0.85"/><path d="M36 78h46a14 14 0 0 0 2-28 18 18 0 0 0-35-4 14 14 0 0 0-13 32z" fill="none" stroke="currentColor" stroke-width="2.6"/>`,
+                    overview: "A weather forecasting mini project integrating live weather APIs, JSON parsing, and clear visual condition summaries.",
+                    points: [
+                        "Listed under Mini Projects on resume.",
+                        "Built around REST API integration, JSON parsing, and responsive forecast cards."
+                    ]
+                },
+                {
+                    id: "encrypta",
+                    title: "Encrypta",
+                    subtitle: "Text Encryption Utility",
+                    category: "Mini Project · Flutter",
+                    stack: "Flutter · Dart · Utility",
+                    c1: "#120e1f",
+                    c2: "#3b2385",
+                    accent: "#fbbf24",
+                    icon: `<rect x="34" y="52" width="52" height="40" rx="6" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M44 52V40a16 16 0 0 1 32 0v12" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="60" cy="72" r="4.5" fill="currentColor"/>`,
+                    overview: "A compact text encryption and decryption utility built with Flutter to provide quick, secure message encoding.",
+                    points: [
+                        "Listed under Mini Projects on resume.",
+                        "Simple encode/decode workflow packaged in a clean mobile interface."
+                    ]
+                },
+                {
+                    id: "currency",
+                    title: "Currency Converter",
+                    subtitle: "Exchange Rate Calculator",
+                    category: "Mini Project · Flutter",
+                    stack: "Flutter · REST API · JSON Parsing",
+                    c1: "#241909",
+                    c2: "#4a3210",
+                    accent: "#fde047",
+                    icon: `<circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M48 48h24M48 60h24M54 40v40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>`,
+                    overview: "A currency conversion mini app implementing real-time rate fetching, JSON parsing, and fast numeric conversion.",
+                    points: [
+                        "Listed under Mini Projects on resume.",
+                        "Designed for instant pair switching and clean numeric input."
+                    ]
+                },
+                {
+                    id: "bingo",
+                    title: "Bingo Game",
+                    subtitle: "Interactive Mobile Game",
+                    category: "Mini Project · Flutter",
+                    stack: "Flutter · Dart · Game Logic",
+                    c1: "#1c1233",
+                    c2: "#5b3bd1",
+                    accent: "#f5c451",
+                    icon: `<rect x="28" y="28" width="64" height="64" rx="8" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M28 50h64M28 70h64M50 28v64M70 28v64" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="60" r="5" fill="currentColor"/>`,
+                    overview: "An interactive Bingo mobile game built in Flutter to explore responsive grid layouts, turn state logic, and win-condition checks.",
+                    points: [
+                        "Listed under Mini Projects on resume.",
+                        "Implements interactive board state updates and responsive grid cells."
+                    ]
+                }
+            ];
+
+            const N = PROJECTS.length;
+            const TOTAL = N * 3;
+            const P = 1400;
+
+            const shelfEl = document.getElementById("projectsShelf");
+            const wrapEl = document.getElementById("shelfWrap");
+            const stageEl = document.getElementById("shelfStage");
+            const shelfClose = document.getElementById("shelfClose");
+            const shelfCounter = document.getElementById("shelfCounter");
+            const shelfPlay = document.getElementById("shelfPlay");
+            const shelfPrev = document.getElementById("shelfPrev");
+            const shelfNext = document.getElementById("shelfNext");
+            const capTitleMask = document.getElementById("capTitleMask");
+            const capSubMask = document.getElementById("capSubMask");
+
+            const bdEl = document.getElementById("bookDetail");
+            const bdClose = document.getElementById("bdClose");
+            const bdBackBtn = document.getElementById("bdBackBtn");
+            const bdPrev = document.getElementById("bdPrev");
+            const bdNext = document.getElementById("bdNext");
+            const bdSub = document.getElementById("bdSub");
+            const bdTitle = document.getElementById("bdTitle");
+            const bdMeta = document.getElementById("bdMeta");
+            const bdSynopsis = document.getElementById("bdSynopsis");
+            const bdPoints = document.getElementById("bdPoints");
+            const bdPosterArt = document.getElementById("bdPosterArt");
+            const bdLines = [...bdEl.querySelectorAll(".d-line")];
+            const inkCircles = [...document.querySelectorAll("#bookInkGroup circle")];
+            const INK_DELAYS = [0, 120, 220, 300, 360, 420, 180];
+
+            function buildCoverBg(proj, idx) {
+                const patId = `dots-${idx}`;
+                return `
+                    <svg class="book-cv-bg" viewBox="0 0 320 400" preserveAspectRatio="none" aria-hidden="true">
+                        <defs>
+                            <pattern id="${patId}" width="12" height="12" patternUnits="userSpaceOnUse">
+                                <circle cx="3" cy="3" r="1.2" fill="${proj.accent}" fill-opacity="0.22"/>
+                            </pattern>
+                        </defs>
+                        <rect width="320" height="400" fill="url(#${patId})"/>
+                        <circle cx="245" cy="128" r="105" fill="${proj.accent}" fill-opacity="0.14"/>
+                        <circle cx="80" cy="285" r="90" fill="${proj.accent}" fill-opacity="0.12"/>
+                        <path d="M0 300 Q 95 250 185 290 T 320 265 L 320 400 L 0 400 Z" fill="#070512" fill-opacity="0.28"/>
+                        <line x1="20" y1="64" x2="300" y2="64" stroke="${proj.accent}" stroke-opacity="0.32" stroke-width="1"/>
+                    </svg>
+                `;
+            }
+
+            const books = [];
+            let hoveredBook = -1;
+
+            for (let v = 0; v < TOTAL; v++) {
+                const idx = v % N;
+                const proj = PROJECTS[idx];
+                const numLabel = String(idx + 1).padStart(2, "0");
+
+                const bookEl = document.createElement("div");
+                bookEl.className = "book";
+                bookEl.dataset.v = String(v);
+
+                const spEl = document.createElement("div");
+                spEl.className = "book-face sp";
+                spEl.style.background = `linear-gradient(180deg, ${proj.c1}, ${proj.c2})`;
+                spEl.innerHTML = `
+                    <svg class="book-sp-icon" style="color:${proj.accent}" viewBox="0 0 120 120" aria-hidden="true">${proj.icon}</svg>
+                    <span class="book-sp-rib"></span>
+                    <span class="book-sp-title">${proj.title}</span>
+                    <span class="book-sp-rib"></span>
+                    <span class="book-sp-num">${numLabel}</span>
+                `;
+
+                const cvEl = document.createElement("div");
+                cvEl.className = "book-face cv";
+                cvEl.style.background = `linear-gradient(145deg, ${proj.c1} 0%, ${proj.c2} 100%)`;
+                cvEl.innerHTML = `
+                    ${buildCoverBg(proj, v)}
+                    <div class="book-cv-topper">
+                        <span>FAIZAL · ARCHIVE</span>
+                        <span>${numLabel} / ${N}</span>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-5">
-        <div class="container py-5">
-            <h2 class="section-title text-center mb-5">Get In <span class="text-accent">Touch</span></h2>
-            <div class="row justify-content-center g-5">
-                <div class="col-lg-5 slide-up">
-                    <div class="contact-info">
-                        <h3 class="fw-bold mb-4">Let's Talk</h3>
-                        <p class="text-secondary mb-4">I'm currently looking for new opportunities. Whether you have a
-                            question, a project idea, or just want to say hi, I'll try my best to get back to you!</p>
-
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="icon-box bg-dark text-accent rounded-circle d-flex align-items-center justify-content-center me-3"
-                                style="width: 50px; height: 50px;">
-                                <i class="fas fa-envelope fs-5"></i>
-                            </div>
-                            <div>
-                                <h6 class="mb-0">Email</h6>
-                                <a href="mailto:contact@faizal.com"
-                                    class="text-secondary text-decoration-none">contact@faizal.com</a>
-                            </div>
-                        </div>
-
-                        <div class="d-flex align-items-center mb-4">
-                            <div class="icon-box bg-dark text-accent rounded-circle d-flex align-items-center justify-content-center me-3"
-                                style="width: 50px; height: 50px;">
-                                <i class="fas fa-map-marker-alt fs-5"></i>
-                            </div>
-                            <div>
-                                <h6 class="mb-0">Location</h6>
-                                <span class="text-secondary">Kerala, India</span>
-                            </div>
-                        </div>
-
-                        <div class="social-links d-flex gap-3 mt-4">
-                            <a href="#" target="_blank" class="bg-dark"><i class="fab fa-github"></i></a>
-                            <a href="#" target="_blank" class="bg-dark"><i class="fab fa-linkedin"></i></a>
-                            <a href="#" target="_blank" class="bg-dark"><i class="fab fa-instagram"></i></a>
-                        </div>
+                    <div class="book-cv-art" style="color:${proj.accent}"><svg viewBox="0 0 120 120" aria-hidden="true">${proj.icon}</svg></div>
+                    <div class="book-cv-bottom">
+                        <div class="book-cv-title">${proj.title}</div>
+                        <div class="book-cv-sub">${proj.subtitle}</div>
                     </div>
-                </div>
-                <div class="col-lg-6 slide-up">
-                    <form id="contact-form" class="contact-form bg-dark p-4 p-md-5 rounded-4 shadow">
-                        <div class="mb-3">
-                            <label for="name" class="form-label">Name</label>
-                            <input type="text" class="form-control bg-darker border-0 text-white" id="name" required
-                                placeholder="John Doe">
-                            <div class="invalid-feedback">Please enter your name.</div>
-                        </div>
-                        <div class="mb-3">
-                            <label for="email" class="form-label">Email</label>
-                            <input type="email" class="form-control bg-darker border-0 text-white" id="email" required
-                                placeholder="john@example.com">
-                            <div class="invalid-feedback">Please enter a valid email address.</div>
-                        </div>
-                        <div class="mb-4">
-                            <label for="message" class="form-label">Message</label>
-                            <textarea class="form-control bg-darker border-0 text-white" id="message" rows="5" required
-                                placeholder="Your message here..."></textarea>
-                            <div class="invalid-feedback">Please enter a message.</div>
-                        </div>
-                        <p class="text-secondary small mb-4"><i class="fas fa-info-circle me-1"></i> Note: This form
-                            requires a backend service (like Formspree or a custom server) to actually send messages.
-                        </p>
-                        <button type="submit" class="btn btn-accent w-100 py-3 fw-bold">Send Message</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
+                `;
 
-    <!-- Footer -->
-    <footer class="bg-darker py-4 text-center">
-        <div class="container">
-            <h4 class="fw-bold mb-3">FAIZAL<span class="text-accent">.</span></h4>
-            <div class="social-links justify-content-center mb-3">
-                <a href="#" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
-                <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
-            </div>
-            <p class="text-secondary mb-0">&copy; <span id="current-year"></span> Muhammed Faizal. All rights reserved.
-            </p>
-        </div>
-    </footer>
+                const bkEl = document.createElement("div");
+                bkEl.className = "book-face bk";
+                bkEl.style.background = `linear-gradient(145deg, ${proj.c2} 0%, ${proj.c1} 100%)`;
 
-    <!-- Bootstrap JS Bundle with Popper -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Custom JS -->
-    <script src="script.js"></script>
+                const pgEdgeEl = document.createElement("div");
+                pgEdgeEl.className = "book-face pg-edge";
+
+                const pgTopEl = document.createElement("div");
+                pgTopEl.className = "book-face pg-top";
+
+                const pgBotEl = document.createElement("div");
+                pgBotEl.className = "book-face pg-bot";
+
+                bookEl.append(pgEdgeEl, pgTopEl, pgBotEl, bkEl, spEl, cvEl);
+                stageEl.appendChild(bookEl);
+
+                bookEl.addEventListener("pointerenter", () => { hoveredBook = v; });
+                bookEl.addEventListener("pointerleave", () => { if (hoveredBook === v) hoveredBook = -1; });
+
+                books.push({ v, idx, el: bookEl, sp: spEl, cv: cvEl, bk: bkEl, pgEdge: pgEdgeEl, pgTop: pgTopEl, pgBot: pgBotEl, lift: 0 });
+            }
+
+            let W = window.innerWidth;
+            let VH = window.innerHeight;
+            let H = 360;
+            let ws = 80;
+            let d = 274;
+            let gap = 15;
+            let U = 532;
+            let cyPx = VH * 0.41;
+            let XS = new Float32Array(1);
+
+            const scl = (u) => 1 / (1 + Math.pow(Math.abs(u) / U, 1.6));
+            const xsc = (u) => (u < 0 ? -1 : 1) * XS[Math.min(XS.length - 1, Math.round(Math.abs(u) / 2))];
+            const B = (r) => (Math.abs(r) < 1 ? (r + Math.sin(Math.PI * r) / Math.PI) / 2 : (r > 0 ? 0.5 : -0.5));
+            const F = (r) => r * (ws + gap) + (d - ws + 1.4 * gap) * B(r);
+            const rel = (v, sVal) => (((v - sVal) % TOTAL) + TOTAL + TOTAL / 2) % TOTAL - TOTAL / 2;
+            const smoothstep = (t) => t * t * (3 - 2 * t);
+
+            function measureShelf() {
+                W = window.innerWidth;
+                VH = window.innerHeight;
+                const mobile = W < 768;
+                H = mobile ? Math.min(W * 0.62, VH * 0.36) : Math.min(VH * 0.45, W * 0.30);
+                ws = H * 0.22;
+                d = mobile ? H * 0.72 : H * 0.76;
+                gap = H * 0.044;
+                U = mobile ? H * 1.15 : H * 1.48;
+                cyPx = VH * 0.41;
+                const ov = Math.max(3, H * 0.015);
+                const pgW = Math.max(8, ws - ov * 2);
+                const pgH = Math.max(16, H - ov * 2);
+                const pgD = Math.max(16, d - ov);
+
+                const steps = Math.ceil((3 * U) / 2) + 2;
+                XS = new Float32Array(steps);
+                let acc = 0;
+                for (let i = 1; i < steps; i++) {
+                    const u = (i - 0.5) * 2;
+                    acc += 2 / (1 + Math.pow(u / U, 1.6));
+                    XS[i] = acc;
+                }
+
+                const spTransform = `translateZ(${d / 2}px)`;
+                const cvTransform = `rotateY(90deg) translateZ(${ws / 2}px)`;
+                const bkTransform = `rotateY(-90deg) translateZ(${ws / 2}px)`;
+                const pgEdgeTransform = `rotateY(180deg) translateZ(${d / 2 - ov}px)`;
+                const pgTopTransform = `rotateX(90deg) translateZ(${H / 2 - ov}px)`;
+                const pgBotTransform = `rotateX(-90deg) translateZ(${H / 2 - ov}px)`;
+
+                for (let i = 0; i < TOTAL; i++) {
+                    const b = books[i];
+                    b.sp.style.width = `${ws}px`;
+                    b.sp.style.height = `${H}px`;
+                    b.sp.style.left = `${-ws / 2}px`;
+                    b.sp.style.top = `${-H / 2}px`;
+                    b.sp.style.transform = spTransform;
+
+                    b.cv.style.width = `${d}px`;
+                    b.cv.style.height = `${H}px`;
+                    b.cv.style.left = `${-d / 2}px`;
+                    b.cv.style.top = `${-H / 2}px`;
+                    b.cv.style.transform = cvTransform;
+
+                    b.bk.style.width = `${d}px`;
+                    b.bk.style.height = `${H}px`;
+                    b.bk.style.left = `${-d / 2}px`;
+                    b.bk.style.top = `${-H / 2}px`;
+                    b.bk.style.transform = bkTransform;
+
+                    b.pgEdge.style.width = `${pgW}px`;
+                    b.pgEdge.style.height = `${pgH}px`;
+                    b.pgEdge.style.left = `${-pgW / 2}px`;
+                    b.pgEdge.style.top = `${-pgH / 2}px`;
+                    b.pgEdge.style.transform = pgEdgeTransform;
+
+                    b.pgTop.style.width = `${pgW}px`;
+                    b.pgTop.style.height = `${pgD}px`;
+                    b.pgTop.style.left = `${-pgW / 2}px`;
+                    b.pgTop.style.top = `${-pgD / 2}px`;
+                    b.pgTop.style.transform = pgTopTransform;
+
+                    b.pgBot.style.width = `${pgW}px`;
+                    b.pgBot.style.height = `${pgD}px`;
+                    b.pgBot.style.left = `${-pgW / 2}px`;
+                    b.pgBot.style.top = `${-pgD / 2}px`;
+                    b.pgBot.style.transform = pgBotTransform;
+                }
+
+                shelfPlay.style.left = `${Math.max(28, W / 2 - d / 2 - 26)}px`;
+                shelfPlay.style.top = `${cyPx + 0.34 * H}px`;
+            }
+
+            window.addEventListener("resize", measureShelf);
+            measureShelf();
+
+            function swapMaskText(container, text, className, dir, instant) {
+                const prevSpans = [...container.children];
+                const nextSpan = document.createElement("span");
+                if (className) nextSpan.className = className;
+                nextSpan.textContent = text;
+                container.appendChild(nextSpan);
+
+                if (instant || prefersReducedMotion) {
+                    prevSpans.forEach((el) => el.remove());
+                    return;
+                }
+
+                const timing = { duration: 600, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "both" };
+                nextSpan.animate([{ transform: `translateY(${dir * 105}%)` }, { transform: "translateY(0%)" }], timing);
+                prevSpans.forEach((el) => {
+                    const computed = getComputedStyle(el).transform;
+                    const anim = el.animate(
+                        [{ transform: computed === "none" ? "translateY(0%)" : computed }, { transform: `translateY(${-dir * 105}%)` }],
+                        timing
+                    );
+                    anim.onfinish = () => el.remove();
+                });
+            }
+
+            function updateShelfCaption(idx, dir, instant = false) {
+                const proj = PROJECTS[idx];
+                shelfCounter.textContent = `${String(idx + 1).padStart(2, "0")} / ${N}`;
+                swapMaskText(capTitleMask, proj.title, "cap-title", dir, instant);
+                swapMaskText(capSubMask, proj.subtitle, "cap-sub", dir, instant);
+            }
+
+            let s = N;
+            let T = s;
+            let activeIdx = 0;
+            let dragging = false;
+            let dragMoved = false;
+            let dragStartX = 0;
+            let dragT0 = 0;
+            let wheelTimer = null;
+            let mx = W / 2;
+            let my = VH / 2;
+            let tiltX = 0;
+            let tiltY = 0;
+
+            let bookDetailOpen = false;
+            let bookDetailAnimating = false;
+            let bdClipAnim = null;
+            let bdLineAnims = [];
+            let inkStartTime = -1;
+            let shelfRaf = 0;
+            let shelfLastTime = performance.now();
+
+            updateShelfCaption(activeIdx, 1, true);
+
+            function getActiveCoverEl() {
+                let best = books[0];
+                let bestAbs = Infinity;
+                for (let i = 0; i < TOTAL; i++) {
+                    const r = Math.abs(rel(books[i].v, s));
+                    if (r < bestAbs) {
+                        bestAbs = r;
+                        best = books[i];
+                    }
+                }
+                return best.cv;
+            }
+
+            function rectToInset(rect) {
+                const top = Math.max(0, rect.top);
+                const left = Math.max(0, rect.left);
+                const right = Math.max(0, W - rect.right);
+                const bottom = Math.max(0, VH - rect.bottom);
+                return `inset(${top}px ${right}px ${bottom}px ${left}px round 3px)`;
+            }
+
+            function renderDetailPoster(proj, idx) {
+                const numLabel = String(idx + 1).padStart(2, "0");
+                const titleSize = proj.title.length > 15 ? 28 : proj.title.length > 11 ? 33 : 40;
+                const subSize = proj.subtitle.length > 34 ? 14 : 16;
+                bdPosterArt.innerHTML = `
+                    <defs>
+                        <linearGradient id="bdGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="${proj.c1}" />
+                            <stop offset="100%" stop-color="${proj.c2}" />
+                        </linearGradient>
+                        <pattern id="bdDots" width="16" height="16" patternUnits="userSpaceOnUse">
+                            <circle cx="4" cy="4" r="1.4" fill="${proj.accent}" fill-opacity="0.22" />
+                        </pattern>
+                    </defs>
+                    <rect x="0" y="0" width="540" height="680" fill="url(#bdGrad)" />
+                    <rect x="0" y="0" width="540" height="680" fill="url(#bdDots)" />
+                    <circle cx="410" cy="220" r="170" fill="${proj.accent}" fill-opacity="0.14" />
+                    <circle cx="120" cy="440" r="145" fill="${proj.accent}" fill-opacity="0.12" />
+                    <path d="M0 490 Q 160 415 310 475 T 540 435 L 540 680 L 0 680 Z" fill="#070512" fill-opacity="0.34" />
+                    <rect x="0" y="0" width="540" height="54" fill="#f4f0e8" fill-opacity="0.95" />
+                    <text x="36" y="33" fill="#141225" font-family="Poppins, sans-serif" font-size="14" font-weight="700" letter-spacing="3">FAIZAL · FLUTTER ARCHIVE</text>
+                    <text x="500" y="33" text-anchor="end" fill="#141225" font-family="Poppins, sans-serif" font-size="14" font-weight="700" letter-spacing="2">${numLabel} / ${N}</text>
+                    <rect x="528" y="54" width="12" height="626" fill="#f4f0e8" fill-opacity="0.92" />
+                    <g transform="translate(132, 136) scale(2.2)" color="${proj.accent}">${proj.icon}</g>
+                    <text x="36" y="538" fill="#ffffff" font-family="Poppins, sans-serif" font-size="${titleSize}" font-weight="800">${proj.title}</text>
+                    <text x="36" y="576" fill="rgba(255,255,255,0.86)" font-family="Poppins, sans-serif" font-size="${subSize}" font-weight="500">${proj.subtitle}</text>
+                    <rect x="36" y="602" width="132" height="28" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1.2" />
+                    <text x="102" y="620" text-anchor="middle" fill="${proj.accent}" font-family="Poppins, sans-serif" font-size="11" font-weight="700" letter-spacing="2">${proj.category.includes("Mini") ? "MINI PROJECT" : "FLUTTER APP"}</text>
+                `;
+            }
+
+            function populateBookDetail(idx) {
+                const proj = PROJECTS[idx];
+                bdSub.textContent = `${String(idx + 1).padStart(2, "0")} / ${N} · ${proj.category}`;
+                bdTitle.textContent = proj.title;
+                bdMeta.textContent = `${proj.subtitle} · ${proj.stack}`;
+                bdSynopsis.textContent = proj.overview;
+                bdPoints.innerHTML = "";
+                for (const pt of proj.points) {
+                    const li = document.createElement("li");
+                    li.textContent = pt;
+                    bdPoints.appendChild(li);
+                }
+                renderDetailPoster(proj, idx);
+            }
+
+            function openBookDetail() {
+                if (!isShelfOpen || bookDetailOpen || bookDetailAnimating) return;
+                bookDetailOpen = true;
+                isBookDetailOpen = true;
+                bookDetailAnimating = true;
+
+                T = Math.round(T);
+                s = T;
+                activeIdx = ((Math.round(s) % N) + N) % N;
+                populateBookDetail(activeIdx);
+                inkCircles.forEach((c) => c.setAttribute("r", "0"));
+
+                const fromClip = rectToInset(getActiveCoverEl().getBoundingClientRect());
+                bdEl.classList.add("is-open");
+                bdEl.setAttribute("aria-hidden", "false");
+                bdEl.scrollTop = 0;
+
+                if (bdClipAnim) bdClipAnim.cancel();
+                bdLineAnims.forEach((a) => a.cancel());
+                bdLineAnims = [];
+
+                bdClipAnim = bdEl.animate(
+                    [{ clipPath: fromClip }, { clipPath: "inset(0px 0px 0px 0px round 0px)" }],
+                    { duration: prefersReducedMotion ? 1 : 950, easing: "cubic-bezier(0.76, 0, 0.18, 1)", fill: "both" }
+                );
+                bdClipAnim.onfinish = () => {
+                    bookDetailAnimating = false;
+                    bdClose.focus();
+                };
+
+                bdLines.forEach((line, i) => {
+                    bdLineAnims.push(line.animate(
+                        [{ transform: "translateY(110%)" }, { transform: "translateY(0%)" }],
+                        { duration: prefersReducedMotion ? 1 : 820, delay: prefersReducedMotion ? 0 : 480 + i * 65, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "both" }
+                    ));
+                });
+
+                inkStartTime = performance.now() - (prefersReducedMotion ? 5000 : 0);
+            }
+
+            function closeBookDetail() {
+                if (!bookDetailOpen || bookDetailAnimating) return;
+                bookDetailAnimating = true;
+                const toClip = rectToInset(getActiveCoverEl().getBoundingClientRect());
+                if (bdClipAnim) bdClipAnim.cancel();
+
+                bdClipAnim = bdEl.animate(
+                    [{ clipPath: "inset(0px 0px 0px 0px round 0px)" }, { clipPath: toClip }],
+                    { duration: prefersReducedMotion ? 1 : 780, easing: "cubic-bezier(0.76, 0, 0.18, 1)", fill: "both" }
+                );
+                bdClipAnim.onfinish = () => {
+                    bookDetailOpen = false;
+                    isBookDetailOpen = false;
+                    bookDetailAnimating = false;
+                    inkStartTime = -1;
+                    bdEl.classList.remove("is-open");
+                    bdEl.setAttribute("aria-hidden", "true");
+                    if (bdClipAnim) bdClipAnim.cancel();
+                    bdLineAnims.forEach((a) => a.cancel());
+                    bdLineAnims = [];
+                    shelfClose.focus();
+                };
+            }
+
+            function stepProjectFromDetail(delta) {
+                if (!bookDetailOpen || bookDetailAnimating) return;
+                T = Math.round(T) + delta;
+                s = T;
+                activeIdx = ((Math.round(s) % N) + N) % N;
+                updateShelfCaption(activeIdx, delta, true);
+                populateBookDetail(activeIdx);
+                inkStartTime = performance.now() - (prefersReducedMotion ? 5000 : 0);
+            }
+
+            function openProjectsShelf(startIdx = 0) {
+                if (resumeModal.classList.contains("open")) closeResumeModal();
+                cancelAutoScroll();
+                isShelfOpen = true;
+                document.body.classList.add("shelf-open");
+                const safeIdx = clamp(Math.round(Number(startIdx) || 0), 0, N - 1);
+                s = N + safeIdx;
+                T = s;
+                activeIdx = safeIdx;
+                measureShelf();
+                updateShelfCaption(activeIdx, 1, true);
+                shelfEl.classList.add("is-open");
+                shelfEl.setAttribute("aria-hidden", "false");
+                document.body.style.overflow = "hidden";
+                shelfLastTime = performance.now();
+                if (!shelfRaf) shelfRaf = requestAnimationFrame(tickShelf);
+                shelfClose.focus();
+            }
+
+            function closeProjectsShelf() {
+                if (bookDetailOpen) {
+                    bookDetailOpen = false;
+                    isBookDetailOpen = false;
+                    bookDetailAnimating = false;
+                    inkStartTime = -1;
+                    bdEl.classList.remove("is-open");
+                    bdEl.setAttribute("aria-hidden", "true");
+                    if (bdClipAnim) bdClipAnim.cancel();
+                    bdLineAnims.forEach((a) => a.cancel());
+                }
+                isShelfOpen = false;
+                document.body.classList.remove("shelf-open");
+                shelfEl.classList.remove("is-open");
+                shelfEl.setAttribute("aria-hidden", "true");
+                document.body.style.overflow = "";
+                if (shelfRaf) {
+                    cancelAnimationFrame(shelfRaf);
+                    shelfRaf = 0;
+                }
+            }
+
+            document.querySelectorAll("[data-open-shelf]").forEach((el) => {
+                el.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    openProjectsShelf(el.dataset.openShelf || 0);
+                });
+            });
+
+            shelfClose.addEventListener("click", closeProjectsShelf);
+            shelfPlay.addEventListener("click", openBookDetail);
+            bdClose.addEventListener("click", closeBookDetail);
+            bdBackBtn.addEventListener("click", closeBookDetail);
+            bdPrev.addEventListener("click", () => stepProjectFromDetail(-1));
+            bdNext.addEventListener("click", () => stepProjectFromDetail(1));
+            shelfPrev.addEventListener("click", () => { if (!bookDetailOpen) T = Math.round(T) - 1; });
+            shelfNext.addEventListener("click", () => { if (!bookDetailOpen) T = Math.round(T) + 1; });
+
+            wrapEl.addEventListener("pointerdown", (e) => {
+                if (!isShelfOpen || bookDetailOpen || e.button !== 0) return;
+                dragging = true;
+                dragMoved = false;
+                dragStartX = e.clientX;
+                dragT0 = T;
+                wrapEl.setPointerCapture(e.pointerId);
+            });
+
+            wrapEl.addEventListener("pointermove", (e) => {
+                mx = e.clientX;
+                my = e.clientY;
+                if (!dragging) return;
+                const dx = e.clientX - dragStartX;
+                if (Math.abs(dx) > 5) dragMoved = true;
+                if (dragMoved) T = dragT0 - dx / (ws + gap);
+            });
+
+            function endBookDrag(e) {
+                if (!dragging) return;
+                dragging = false;
+                if (wrapEl.hasPointerCapture(e.pointerId)) wrapEl.releasePointerCapture(e.pointerId);
+                if (dragMoved) {
+                    T = Math.round(T);
+                } else {
+                    const bookNode = e.target.closest(".book");
+                    if (bookNode) {
+                        const v = Number(bookNode.dataset.v);
+                        const r = rel(v, s);
+                        if (Math.abs(r) >= 0.45) {
+                            T = Math.round(T + r);
+                            s = T;
+                            activeIdx = ((Math.round(s) % N) + N) % N;
+                            updateShelfCaption(activeIdx, Math.sign(r) || 1, true);
+                        }
+                        openBookDetail();
+                    }
+                }
+            }
+
+            wrapEl.addEventListener("pointerup", endBookDrag);
+            wrapEl.addEventListener("pointercancel", endBookDrag);
+
+            shelfEl.addEventListener("wheel", (e) => {
+                if (!isShelfOpen || bookDetailOpen) return;
+                e.preventDefault();
+                const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+                T += (delta / (ws + gap)) * 0.5;
+                clearTimeout(wheelTimer);
+                wheelTimer = setTimeout(() => { T = Math.round(T); }, 160);
+            }, { passive: false });
+
+            window.addEventListener("keydown", (e) => {
+                if (!isShelfOpen) return;
+                if (e.key === "Escape") {
+                    if (bookDetailOpen) closeBookDetail();
+                    else closeProjectsShelf();
+                } else if (e.key === "Enter" && !bookDetailOpen && !e.target.closest("button")) {
+                    openBookDetail();
+                } else if (e.key === "ArrowLeft") {
+                    if (bookDetailOpen) stepProjectFromDetail(-1);
+                    else T = Math.round(T) - 1;
+                } else if (e.key === "ArrowRight") {
+                    if (bookDetailOpen) stepProjectFromDetail(1);
+                    else T = Math.round(T) + 1;
+                }
+            });
+
+            function tickShelf(now) {
+                if (!isShelfOpen) {
+                    shelfRaf = 0;
+                    return;
+                }
+                const dt = Math.min(0.05, (now - shelfLastTime) / 1000);
+                shelfLastTime = now;
+
+                if (prefersReducedMotion) {
+                    s = T;
+                } else {
+                    const kSpring = dragging ? 18 : 5.2;
+                    s += (T - s) * (1 - Math.exp(-kSpring * dt));
+                }
+
+                if (Math.abs(s) > 144) {
+                    const shift = Math.trunc(s / TOTAL) * TOTAL;
+                    s -= shift;
+                    T -= shift;
+                }
+
+                const nextActive = ((Math.round(s) % N) + N) % N;
+                if (nextActive !== activeIdx) {
+                    const dir = Math.sign(T - s) || 1;
+                    activeIdx = nextActive;
+                    updateShelfCaption(activeIdx, dir, false);
+                }
+
+                const onCover = !bookDetailOpen && Math.abs(T - s) < 0.3 && Math.abs(mx - W / 2) < 0.55 * d && Math.abs(my - cyPx) < 0.55 * H;
+                const targetTiltY = onCover ? ((mx - W / 2) / (0.55 * d)) * 8 : ((mx - W / 2) / W) * 4;
+                const targetTiltX = onCover ? -((my - cyPx) / (H / 2)) * 5 : 0;
+                const tiltAlpha = prefersReducedMotion ? 1 : 1 - Math.exp(-7 * dt);
+                tiltY += (targetTiltY - tiltY) * tiltAlpha;
+                tiltX += (targetTiltX - tiltX) * tiltAlpha;
+
+                const liftAlpha = prefersReducedMotion ? 1 : 1 - Math.exp(-12 * dt);
+                const maxU = U * 1.95;
+
+                for (let i = 0; i < TOTAL; i++) {
+                    const b = books[i];
+                    const r = rel(b.v, s);
+                    const absR = Math.abs(r);
+                    const u = F(r);
+                    const absU = Math.abs(u);
+
+                    if (absU > maxU) {
+                        b.el.style.visibility = "hidden";
+                        continue;
+                    }
+                    b.el.style.visibility = "visible";
+
+                    const targetLift = hoveredBook === b.v && absR > 0.5 && !bookDetailOpen ? 1 : 0;
+                    b.lift += (targetLift - b.lift) * liftAlpha;
+
+                    const o = smoothstep(Math.max(0, 1 - absR));
+                    const sc = scl(u);
+                    const k = 1 / sc;
+
+                    const z = P * (1 - k) + o * H * 0.1;
+                    const x = xsc(u) * k;
+                    const y = (H * 0.5 * (1 - sc) * 0.42 + o * H * 0.012 - b.lift * H * 0.05) * k;
+
+                    const signU = u < 0 ? -1 : 1;
+                    const rotY = signU * Math.min(1, absU / U) * 26 * (1 - o) - 90 * o + tiltY * o;
+                    const rotX = tiltX * o;
+
+                    b.el.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+                    b.el.style.zIndex = String(Math.round(3000 + z));
+
+                    const spShade = Math.min(0.6, o * 0.55 + (1 - sc) * 0.32);
+                    const cvShade = Math.min(0.94, (1 - o) * 0.96);
+                    const bkShade = Math.min(0.75, (1 - sc) * 0.45 + 0.25);
+                    const pgShade = Math.min(0.65, (1 - sc) * 0.48);
+                    const cvVis = Math.max(0, (o - 0.15) / 0.85);
+                    b.sp.style.setProperty("--shade", spShade.toFixed(3));
+                    b.cv.style.setProperty("--shade", cvShade.toFixed(3));
+                    b.bk.style.setProperty("--shade", bkShade.toFixed(3));
+                    b.pgEdge.style.setProperty("--shade", pgShade.toFixed(3));
+                    b.pgTop.style.setProperty("--shade", pgShade.toFixed(3));
+                    b.pgBot.style.setProperty("--shade", pgShade.toFixed(3));
+                    b.cv.style.setProperty("--cv-vis", cvVis.toFixed(3));
+                }
+
+                const playScale = bookDetailOpen ? 0 : smoothstep(Math.max(0, 1 - Math.abs(T - s) * 3));
+                shelfPlay.style.transform = `translate(-50%, -50%) scale(${playScale.toFixed(4)})`;
+                shelfPlay.style.pointerEvents = playScale > 0.1 ? "auto" : "none";
+
+                if (bookDetailOpen && inkStartTime >= 0) {
+                    const elapsed = now - inkStartTime;
+                    for (let i = 0; i < inkCircles.length; i++) {
+                        const localT = (elapsed - 420 - INK_DELAYS[i]) / 1150;
+                        const clamped = Math.max(0, Math.min(1, localT));
+                        const eased = 1 - Math.pow(1 - clamped, 3);
+                        inkCircles[i].setAttribute("r", String(eased * 720));
+                    }
+                }
+
+                shelfRaf = requestAnimationFrame(tickShelf);
+            }
+        })();
+    </script>
 </body>
 
 </html>
